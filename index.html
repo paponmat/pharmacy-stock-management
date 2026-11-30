@@ -1453,8 +1453,8 @@
             savedAmount = orderQty * Math.max(0, worstQuote.effectivePrice - bestQuote.effectivePrice);
           }
 
-          // Accumulate orders for the winner (ignore if already ordered)
-          if (bestQuote && orderQty > 0 && !isOrdered) {
+          // Accumulate orders for the winner
+          if (bestQuote && orderQty > 0) {
             const sName = bestQuote.company;
             if (!supplierGroups[sName]) {
               supplierGroups[sName] = {
@@ -1471,7 +1471,8 @@
               unit: item.unit,
               basePrice: bestQuote.price,
               effectivePrice: bestQuote.effectivePrice,
-              saved: savedAmount
+              saved: savedAmount,
+              isOrdered: isOrdered
             });
           }
 
@@ -1497,12 +1498,17 @@
           const minPurchase = distDef ? distDef.minPurchase : 0;
           const discountPercent = distDef ? distDef.discountPercent : 0;
           
-          const totalBasePurchase = g.items.reduce((sum, item) => sum + (item.basePrice * item.orderQty), 0);
+          const basePending = g.items.filter(it => !it.isOrdered).reduce((sum, item) => sum + (item.basePrice * item.orderQty), 0);
+          const baseOrdered = g.items.filter(it => it.isOrdered).reduce((sum, item) => sum + (item.basePrice * item.orderQty), 0);
+          const totalBasePurchase = basePending + baseOrdered;
+          
           const isDiscountApplied = discountPercent > 0 && (minPurchase === 0 || totalBasePurchase >= minPurchase);
           const finalTotal = isDiscountApplied ? totalBasePurchase * (1 - discountPercent / 100) : totalBasePurchase;
           
           return {
             ...g,
+            basePending,
+            baseOrdered,
             totalBasePurchase,
             finalTotal,
             isDiscountApplied,
@@ -1522,36 +1528,53 @@
         }
 
         supplierRecommendationsContainer.innerHTML = calculatedGroups.map(g => {
-          const itemRows = g.items.map(entry => {
-            // Determine active unit price based on conditional discount activation
-            const currentPrice = g.isDiscountApplied ? entry.effectivePrice : entry.basePrice;
-            const currentTotal = entry.orderQty * currentPrice;
+          const pendingItems = g.items.filter(it => !it.isOrdered);
+          const orderedItems = g.items.filter(it => it.isOrdered);
 
-            return `
-              <tr>
-                <td>
-                  <div class="clickable-cell" data-edit-code="${escapeHtml(entry.productCode)}" style="font-weight:600; color: var(--ink);" title="คลิกเพื่อกรอก/แก้ไขราคายานี้">${escapeHtml(entry.productName)}</div>
-                  <div class="code-text clickable-cell" data-edit-code="${escapeHtml(entry.productCode)}" title="คลิกเพื่อกรอก/แก้ไขราคายานี้">${escapeHtml(entry.productCode)}</div>
-                </td>
-                <td class="num" style="white-space: nowrap;">
-                  <input
-                    type="number"
-                    class="rec-actual-qty"
-                    data-code="${escapeHtml(entry.productCode)}"
-                    min="0"
-                    style="width: 75px; text-align: right; padding: 4px; border: 1px solid var(--border-strong); border-radius: 4px;"
-                    value="${entry.orderQty}"
-                  >
-                  ${escapeHtml(entry.unit)}
-                </td>
-                <td class="num">${formatCurrency(currentPrice)} ฿</td>
-                <td class="num"><strong>${formatCurrency(currentTotal)} ฿</strong></td>
-                <td>
-                  ${entry.saved > 0 ? `<span class="pill-badge saving-pill">ประหยัด ${formatCurrency(entry.saved)} ฿</span>` : `<span style="font-size:12px; color: var(--muted);">ราคาดีที่สุด</span>`}
-                </td>
-              </tr>
-            `;
-          }).join('');
+          const renderRows = (list, isDimmed = false) => {
+            return list.map(entry => {
+              const currentPrice = g.isDiscountApplied ? entry.effectivePrice : entry.basePrice;
+              const currentTotal = entry.orderQty * currentPrice;
+              const rowStyle = isDimmed ? 'style="opacity: 0.65;"' : '';
+              const crossNameStyle = isDimmed ? 'style="text-decoration: line-through; color: var(--muted);"' : '';
+
+              const btnHtml = isDimmed 
+                ? `<button type="button" class="btn btn-secondary btn-sm toggle-order-btn" data-code="${escapeHtml(entry.productCode)}" style="padding: 3px 6px; font-size: 11px; border-color: var(--danger); color: var(--danger); font-weight: bold;" title="ยกเลิกสถานะสั่งซื้อ กลับสู่รายการค้างส่ง">↩️ ยกเลิก</button>`
+                : `<button type="button" class="btn btn-primary btn-sm toggle-order-btn" data-code="${escapeHtml(entry.productCode)}" style="padding: 3px 6px; font-size: 11px; background: var(--brand); color: #fff; font-weight: bold;" title="ทำเครื่องหมายสั่งซื้อเรียบร้อยแล้ว">✓ สั่งแล้ว</button>`;
+
+              return `
+                <tr ${rowStyle}>
+                  <td>
+                    <div class="clickable-cell" data-edit-code="${escapeHtml(entry.productCode)}" ${crossNameStyle} title="คลิกเพื่อกรอก/แก้ไขราคายานี้"><strong>${escapeHtml(entry.productName)}</strong></div>
+                    <div class="code-text clickable-cell" data-edit-code="${escapeHtml(entry.productCode)}" title="คลิกเพื่อกรอก/แก้ไขราคายานี้">${escapeHtml(entry.productCode)}</div>
+                  </td>
+                  <td class="num" style="white-space: nowrap;">
+                    <input
+                      type="number"
+                      class="rec-actual-qty"
+                      data-code="${escapeHtml(entry.productCode)}"
+                      min="0"
+                      style="width: 75px; text-align: right; padding: 4px; border: 1px solid var(--border-strong); border-radius: 4px;"
+                      value="${entry.orderQty}"
+                      ${isDimmed ? 'disabled' : ''}
+                    >
+                    ${escapeHtml(entry.unit)}
+                  </td>
+                  <td class="num">${formatCurrency(currentPrice)} ฿</td>
+                  <td class="num"><strong>${formatCurrency(currentTotal)} ฿</strong></td>
+                  <td>
+                    ${entry.saved > 0 ? `<span class="pill-badge saving-pill">ประหยัด ${formatCurrency(entry.saved)} ฿</span>` : `<span style="font-size:12px; color: var(--muted);">ราคาดีที่สุด</span>`}
+                  </td>
+                  <td style="text-align: center; vertical-align: middle;">
+                    ${btnHtml}
+                  </td>
+                </tr>
+              `;
+            }).join('');
+          };
+
+          const pendingFinal = g.isDiscountApplied ? g.basePending * (1 - g.discountPercent / 100) : g.basePending;
+          const orderedFinal = g.isDiscountApplied ? g.baseOrdered * (1 - g.discountPercent / 100) : g.baseOrdered;
 
           let discountPromoHtml = '';
 
@@ -1560,27 +1583,86 @@
               const discountAmount = g.totalBasePurchase * (g.discountPercent / 100);
               discountPromoHtml = `
                 <div style="text-align: right; line-height: 1.3;">
-                  <div style="font-size:12px; text-decoration:line-through; color:var(--muted);">ยอดก่อนหักส่วนลด: ${formatCurrency(g.totalBasePurchase)} ฿</div>
-                  <div style="font-size:12px; color:var(--success); font-weight:700;">🎉 ได้รับส่วนลดแล้ว ${g.discountPercent}% (ยอดซื้อ ${formatCurrency(g.totalBasePurchase)} ฿ ครบขั้นต่ำ ${formatNumber(g.minPurchase)} ฿) -${formatCurrency(discountAmount)} ฿</div>
-                  <span style="font-size: 13.5px; font-weight:700;">ยอดสั่งซื้อสุทธิ: <strong style="color:var(--brand); font-size:15px;">${formatCurrency(g.finalTotal)} บาท</strong></span>
+                  <div style="font-size:12px; text-decoration:line-through; color:var(--muted);">ยอดรวมสินค้าทั้งหมด (ก่อนหักลด): ${formatCurrency(g.totalBasePurchase)} ฿</div>
+                  <div style="font-size:12px; color:var(--success); font-weight:700;">🎉 ได้รับส่วนลดแล้ว ${g.discountPercent}% (ยอดรวมครบขั้นต่ำ ${formatNumber(g.minPurchase)} ฿) -${formatCurrency(discountAmount)} ฿</div>
+                  <span style="font-size: 13.5px; font-weight:700;">
+                    ยอดรอสั่งสุทธิ: <strong style="color:var(--brand); font-size:15px;">${formatCurrency(pendingFinal)} บาท</strong>
+                    ${orderedFinal > 0 ? ` | <span style="color: var(--muted); font-size: 13px; font-weight: normal;">สั่งซื้อแล้ว: ${formatCurrency(orderedFinal)} บาท</span>` : ''}
+                  </span>
                 </div>
               `;
             } else {
               discountPromoHtml = `
                 <div style="text-align: right; line-height: 1.3;">
-                  <div style="font-size:11.5px; color:var(--danger); font-weight:600;">⚠️ แสดงราคาฐาน (ยอดสั่งรวม ${formatCurrency(g.totalBasePurchase)} ฿ ยังไม่ถึงขั้นต่ำ ${formatNumber(g.minPurchase)} ฿ สำหรับลด ${g.discountPercent}%)</div>
+                  <div style="font-size:11.5px; color:var(--danger); font-weight:600;">⚠️ แสดงราคาฐาน (ยอดรวม ${formatCurrency(g.totalBasePurchase)} ฿ ยังไม่ถึงขั้นต่ำ ${formatNumber(g.minPurchase)} ฿ สำหรับลด ${g.discountPercent}%)</div>
                   <div style="font-size:11.5px; color:var(--muted); font-weight:500;">ต้องการอีก <strong style="color:var(--brand);">${formatCurrency(g.minPurchase - g.totalBasePurchase)} ฿</strong> เพื่อปลดล็อกส่วนลด</div>
-                  <span style="font-size: 13.5px; font-weight:700;">ยอดสั่งซื้อรวม: <strong style="color:var(--brand);">${formatCurrency(g.finalTotal)} บาท</strong></span>
+                  <span style="font-size: 13.5px; font-weight:700;">
+                    ยอดรอสั่งรวม: <strong style="color:var(--brand);">${formatCurrency(pendingFinal)} บาท</strong>
+                    ${orderedFinal > 0 ? ` | <span style="color: var(--muted); font-size: 13px; font-weight: normal;">สั่งซื้อแล้ว: ${formatCurrency(orderedFinal)} บาท</span>` : ''}
+                  </span>
                 </div>
               `;
             }
           } else {
             discountPromoHtml = `
-              <span>ยอดสั่งซื้อรวม: <strong style="color:var(--brand);">${formatCurrency(g.finalTotal)} บาท</strong></span>
+              <span style="font-size: 13.5px; font-weight:700;">
+                ยอดรอสั่งรวม: <strong style="color:var(--brand);">${formatCurrency(pendingFinal)} บาท</strong>
+                ${orderedFinal > 0 ? ` | <span style="color: var(--muted); font-size: 13px; font-weight: normal;">สั่งซื้อแล้ว: ${formatCurrency(orderedFinal)} บาท</span>` : ''}
+              </span>
             `;
           }
 
-          const priceHeaderLabel = g.isDiscountApplied ? 'ราคาหลังหักส่วนลด/หน่วย' : 'ราคาฐาน (Base Price)/หน่วย';
+          const priceHeaderLabel = g.isDiscountApplied ? 'ราคาหลังหักส่วนลด/หน่วย' : 'ราคาฐาน/หน่วย';
+
+          let tablesHtml = '';
+          if (pendingItems.length > 0) {
+            tablesHtml += `
+              <div style="font-weight:700; font-size:13px; color:var(--brand); padding: 8px 12px; background: #f0fdfa; border-bottom: 1px solid var(--border);">📋 รายการรอสั่งซื้อ (Pending)</div>
+              <div class="table-wrapper" style="border:none; border-radius:0; overflow-x: auto;">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>รายการเวชภัณฑ์</th>
+                      <th class="num" style="width: 140px;">จำนวนสั่งจริง</th>
+                      <th class="num">${priceHeaderLabel}</th>
+                      <th class="num">รวม (บาท)</th>
+                      <th>การประหยัดต้นทุน</th>
+                      <th style="text-align: center; width: 90px;">จัดการ</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    ${renderRows(pendingItems, false)}
+                  </tbody>
+                </table>
+              </div>
+            `;
+          }
+
+          if (orderedItems.length > 0) {
+            tablesHtml += `
+              <div style="font-weight:700; font-size:13px; color:var(--muted); padding: 8px 12px; background: #f9fafb; border-bottom: 1px solid var(--border); border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center;">
+                <span>✅ ทำรายการแล้ว (Completed)</span>
+                <span style="font-weight: normal; font-size: 12.5px; color: var(--muted);">ยอดที่สั่งซื้อแล้ว: ${formatCurrency(orderedFinal)} ฿</span>
+              </div>
+              <div class="table-wrapper" style="border:none; border-radius:0; overflow-x: auto;">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>รายการเวชภัณฑ์</th>
+                      <th class="num" style="width: 140px;">จำนวนสั่งจริง</th>
+                      <th class="num">${priceHeaderLabel}</th>
+                      <th class="num">รวม (บาท)</th>
+                      <th>การประหยัดต้นทุน</th>
+                      <th style="text-align: center; width: 90px;">จัดการ</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    ${renderRows(orderedItems, true)}
+                  </tbody>
+                </table>
+              </div>
+            `;
+          }
 
           return `
             <div class="supplier-summary-card">
@@ -1590,22 +1672,7 @@
                   ${discountPromoHtml}
                 </div>
               </div>
-              <div class="table-wrapper" style="border:none; border-radius:0;">
-                <table>
-                  <thead>
-                    <tr>
-                      <th>รายการเวชภัณฑ์</th>
-                      <th class="num" style="width: 140px;">จำนวนสั่งจริง</th>
-                      <th class="num">${priceHeaderLabel}</th>
-                      <th class="num">รวม (บาท)</th>
-                      <th>การประหยัดต้นทุน</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    ${itemRows}
-                  </tbody>
-                </table>
-              </div>
+              ${tablesHtml}
             </div>
           `;
         }).join('');
@@ -1913,6 +1980,22 @@
             saveProductsState();
             renderAll();
           }
+        }
+      });
+
+      // Handle clicking ordered/cancel toggle buttons inside Recommended Orders cards
+      supplierRecommendationsContainer.addEventListener('click', function(e) {
+        const btn = e.target.closest('.toggle-order-btn');
+        if (btn) {
+          const code = btn.getAttribute('data-code');
+          const idx = orderedProductCodes.indexOf(code);
+          if (idx > -1) {
+            orderedProductCodes.splice(idx, 1);
+          } else {
+            orderedProductCodes.push(code);
+          }
+          saveOrderedCodesState();
+          renderAll();
         }
       });
 
