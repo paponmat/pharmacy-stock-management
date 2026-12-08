@@ -58,10 +58,14 @@
       background: var(--surface);
       border-bottom: 1px solid var(--border);
       padding: var(--space-4) var(--space-6);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.03);
     }
 
     .header-inner {
-      max-width: 1440px;
+      max-width: 1480px;
       margin: 0 auto;
       display: flex;
       flex-wrap: wrap;
@@ -72,7 +76,7 @@
 
     .header-title-group h1 {
       margin: 0;
-      font-size: 22px;
+      font-size: 21px;
       font-weight: 700;
       color: var(--ink);
       letter-spacing: -0.01em;
@@ -81,7 +85,7 @@
     .header-meta {
       margin-top: var(--space-1);
       color: var(--muted);
-      font-size: 13.5px;
+      font-size: 13px;
       display: flex;
       flex-wrap: wrap;
       gap: var(--space-3);
@@ -101,7 +105,7 @@
     }
 
     .container {
-      max-width: 1440px;
+      max-width: 1480px;
       margin: 0 auto;
       padding: var(--space-5);
       display: flex;
@@ -116,7 +120,7 @@
       gap: var(--space-5);
     }
 
-    @media (min-width: 1024px) {
+    @media (min-width: 1080px) {
       .top-grid {
         grid-template-columns: 5fr 7fr;
         align-items: start;
@@ -224,16 +228,29 @@
       gap: 6px;
       background: var(--brand-soft);
       color: var(--brand);
-      padding: 4px 10px;
+      padding: 6px 12px;
       border-radius: 999px;
       font-size: 12.5px;
       font-weight: 600;
     }
+
+    .distributor-badge .reorder-btn {
+      cursor: pointer;
+      font-weight: bold;
+      color: var(--muted);
+      margin-left: 4px;
+      transition: color 0.12s;
+    }
+    .distributor-badge .reorder-btn:hover {
+      color: var(--brand);
+    }
+
     .distributor-badge .remove-btn {
       cursor: pointer;
       font-weight: bold;
       color: var(--muted);
       transition: color 0.12s;
+      margin-left: 6px;
     }
     .distributor-badge .remove-btn:hover {
       color: var(--danger);
@@ -257,14 +274,7 @@
       display: flex;
       flex-direction: column;
       gap: var(--space-3);
-      margin-bottom: var(--space-4);
-    }
-
-    .distributor-row {
-      display: grid;
-      grid-template-columns: 1fr 120px 50px;
-      gap: var(--space-2);
-      align-items: center;
+      margin-bottom: var(--space-3);
     }
 
     /* Buttons */
@@ -279,7 +289,8 @@
       align-items: center;
       justify-content: center;
       gap: 6px;
-      transition: background 0.15s, border-color 0.15s, transform 0.05s;
+      transition: background 0.15s, border-color 0.15s, transform 0.05s, box-shadow 0.15s;
+      white-space: nowrap;
     }
 
     .btn:active {
@@ -303,6 +314,16 @@
 
     .btn-secondary:hover {
       background: var(--surface-subtle);
+      border-color: var(--brand);
+    }
+
+    .btn-accent {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .btn-accent:hover {
+      background: #0369a1;
     }
 
     .btn-danger {
@@ -320,11 +341,41 @@
       border-radius: 6px;
     }
 
+    .btn-group {
+      display: inline-flex;
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+    }
+
+    .btn-group .btn-tab {
+      background: transparent;
+      border: none;
+      padding: 7px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+      border-right: 1px solid var(--border);
+      transition: all 0.15s;
+    }
+
+    .btn-group .btn-tab:last-child {
+      border-right: none;
+    }
+
+    .btn-group .btn-tab.active {
+      background: var(--brand);
+      color: #fff;
+    }
+
     /* Form Fields */
     input[type="text"],
     input[type="number"],
     input[type="search"],
-    select {
+    select,
+    textarea {
       width: 100%;
       font: inherit;
       padding: 8px 10px;
@@ -336,7 +387,8 @@
     }
 
     input:focus,
-    select:focus {
+    select:focus,
+    textarea:focus {
       outline: none;
       border-color: var(--brand);
       box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.15);
@@ -359,11 +411,18 @@
       margin-bottom: var(--space-3);
     }
 
+    .selected-med-banner-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-2);
+      flex-wrap: wrap;
+    }
+
     .selected-med-banner-title {
       font-weight: 700;
-      font-size: 14.5px;
+      font-size: 15px;
       color: var(--brand);
-      margin-bottom: 2px;
     }
 
     .selected-med-banner-meta {
@@ -372,6 +431,20 @@
       display: flex;
       flex-wrap: wrap;
       gap: var(--space-3);
+      margin-top: 4px;
+    }
+
+    /* Sequential Navigator Bar inside Editor */
+    .editor-nav-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #edf7f5;
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      margin-bottom: var(--space-3);
+      font-size: 13px;
+      border: 1px solid #cce8e2;
     }
 
     /* Empty States */
@@ -434,6 +507,8 @@
       align-items: center;
       justify-content: space-between;
       margin-bottom: var(--space-3);
+      padding-bottom: var(--space-3);
+      border-bottom: 1px solid var(--border);
     }
 
     .toolbar-filters {
@@ -446,13 +521,39 @@
 
     .search-box {
       flex: 1;
-      min-width: 240px;
-      max-width: 380px;
+      min-width: 220px;
+      max-width: 340px;
     }
 
     .filter-select {
       width: auto;
-      min-width: 200px;
+      min-width: 190px;
+    }
+
+    /* View Switcher Bar */
+    .view-mode-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-3);
+      flex-wrap: wrap;
+      background: #f1f6f4;
+      border: 1px solid #d5e2de;
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      margin-bottom: var(--space-3);
+    }
+
+    .quick-tip-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12.5px;
+      color: var(--brand);
+      background: #ffffff;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid #c2dfd8;
     }
 
     /* Scrollable Bottom Table Section */
@@ -461,7 +562,7 @@
     }
 
     .scrollable-table-wrapper {
-      max-height: 520px;
+      max-height: 560px;
       overflow-y: auto;
       border: 1px solid var(--border);
       border-radius: var(--radius-sm);
@@ -476,7 +577,7 @@
     }
 
     th, td {
-      padding: 10px 12px;
+      padding: 9px 11px;
       text-align: left;
       border-bottom: 1px solid var(--border);
       vertical-align: middle;
@@ -508,6 +609,11 @@
 
     tbody tr.highlight-row {
       background: #eef8f6;
+    }
+
+    tbody tr.active-edit-row {
+      outline: 2px solid var(--brand);
+      background: #e6f4f2 !important;
     }
 
     tbody tr.ordered-row {
@@ -582,7 +688,7 @@
     }
 
     .comparison-item.cheapest {
-      background: var(--surface-subtle);
+      background: #f0fdf4;
       border-color: #86efac;
       color: var(--success);
       font-weight: 600;
@@ -593,7 +699,7 @@
     }
 
     .no-quote-tag {
-      color: var(--muted);
+      color: #94a3b8;
       font-style: italic;
       font-size: 12px;
     }
@@ -634,7 +740,7 @@
     }
 
     .autocomplete-list {
-      max-height: 200px;
+      max-height: 220px;
       overflow-y: auto;
       border: 1px solid var(--border-strong);
       border-top: none;
@@ -643,7 +749,7 @@
       position: absolute;
       width: 100%;
       z-index: 50;
-      box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+      box-shadow: 0 6px 16px rgba(0,0,0,0.08);
     }
 
     .autocomplete-item {
@@ -656,6 +762,75 @@
     .autocomplete-item:hover {
       background: var(--brand-soft);
       color: var(--brand);
+    }
+
+    /* Inline Quick Matrix Input Styles */
+    .matrix-input {
+      width: 86px;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 5px 6px;
+      text-align: right;
+      border: 1px solid var(--border-strong);
+      border-radius: 4px;
+      background: #ffffff;
+      transition: all 0.12s;
+    }
+
+    .matrix-input:focus {
+      border-color: var(--brand);
+      background: #f0fdf9;
+      box-shadow: 0 0 0 2px rgba(15, 118, 110, 0.2);
+    }
+
+    .matrix-input.has-value {
+      border-color: #a7f3d0;
+      background: #fcfdfd;
+    }
+
+    .matrix-input.is-winner {
+      border-color: #86efac;
+      background: #f0fdf4;
+      color: var(--success);
+      font-weight: 700;
+    }
+
+    .matrix-input-container {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 2px;
+    }
+
+    .matrix-subtext {
+      font-size: 10.5px;
+      color: var(--muted);
+      line-height: 1;
+    }
+
+    /* Modal for Quick Paste */
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(19, 38, 32, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 999;
+      backdrop-filter: blur(2px);
+    }
+
+    .modal-card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+      width: 90%;
+      max-width: 620px;
+      padding: var(--space-5);
+      border: 1px solid var(--border);
     }
 
     /* Checkbox Styles */
@@ -674,6 +849,15 @@
     .order-check-btn:active {
       transform: scale(0.9);
     }
+
+    /* Save indicator pulse */
+    @keyframes flashSave {
+      0% { background-color: #86efac; }
+      100% { background-color: transparent; }
+    }
+    .flash-saved {
+      animation: flashSave 0.8s ease-out;
+    }
   </style>
 </head>
 <body>
@@ -685,8 +869,13 @@
         <div class="header-meta">
           <span class="meta-pill" id="storeNameBadge">สบายดีฟาร์มาซี (สาขา: สำนักงานใหญ่)</span>
           <span id="activeReportText" style="font-weight: 500;">ไฟล์รายงานปัจจุบัน: รายงานสินค้าใกล้หมด_2026-11-17.xlsx (149 รายการ)</span>
-          <span>• สูตรคำนวณยอดสั่งซื้อ: <strong>Max Stock - Min Stock</strong></span>
+          <span>• สูตรสั่งซื้อ: <strong>Max Stock - Min Stock</strong></span>
         </div>
+      </div>
+      <div style="display: flex; gap: var(--space-2); align-items: center;">
+        <button type="button" class="btn btn-secondary btn-sm" id="openPasteModalBtn" title="วางตารางราคาที่คัดลอกจาก Excel เข้าสู่ระบบรวดเดียว">
+          📋 วางราคาจาก Excel
+        </button>
       </div>
     </div>
   </header>
@@ -710,7 +899,7 @@
               📥 นำเข้ารายงานสินค้า
             </button>
             <button type="button" class="tab-btn" id="tabDistributorsBtn">
-              🏢 จัดการรายชื่อผู้จัดจำหน่าย
+              🏢 จัดการรายชื่อผู้จัดจำหน่ายมาตรฐาน
             </button>
           </div>
 
@@ -743,8 +932,8 @@
                 <button type="button" class="btn btn-primary btn-sm" id="addNewDistributorBtn" style="height:38px;">➕ เพิ่ม</button>
                 <button type="button" class="btn btn-secondary btn-sm" id="cancelDistEditBtn" style="height:38px; display: none;">ยกเลิก</button>
               </div>
-              <div class="field-label" style="margin: 0; font-size: 13px;">รายชื่อผู้จัดจำหน่ายและเงื่อนไขส่วนลด (คลิกที่ป้ายชื่อเพื่อแก้ไข หรือคลิก ✕ เพื่อลบ):</div>
-              <div id="distributorsBadgeList" style="display: flex; flex-direction: column; gap: var(--space-2); min-height: 100px; max-height: 180px; overflow-y: auto; padding: var(--space-3); border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface-subtle);">
+              <div class="field-label" style="margin: 0; font-size: 13px;">รายชื่อผู้จัดจำหน่ายมาตรฐาน (จะปรากฏเป็นคอลัมน์ในตารางกรอกด่วน สามารถคลิกเลื่อนลำดับด้วยลูกศร ▲ ▼):</div>
+              <div id="distributorsBadgeList" style="display: flex; flex-direction: column; gap: var(--space-2); min-height: 90px; max-height: 160px; overflow-y: auto; padding: var(--space-3); border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface-subtle);">
                 <!-- Dynamic distributor badges -->
               </div>
             </div>
@@ -752,10 +941,13 @@
         </section>
 
         <!-- 2. Distributor Price Editor Panel -->
-        <section class="card" aria-labelledby="priceEditorHeading">
+        <section class="card" aria-labelledby="priceEditorHeading" id="priceEditorCard">
           <div class="card-header">
-            <h2 class="card-title" id="priceEditorHeading">บันทึกราคาผู้จำหน่ายตามสินค้า (Product Supplier Manager)</h2>
-            <p class="card-subtitle">เลือกสินค้าแล้วกำหนดข้อมูลราคาของผู้จัดจำหน่ายแต่ละราย สามารถแก้ไขหรือเพิ่มข้อมูลได้ตลอดเวลา</p>
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
+              <h2 class="card-title" id="priceEditorHeading">บันทึกราคาผู้จำหน่ายตามสินค้า (Product Supplier Manager)</h2>
+              <span id="editorProgressBadge" style="display:none; font-size:12px; font-weight:600; color:var(--brand); background:var(--brand-soft); padding:2px 8px; border-radius:999px;"></span>
+            </div>
+            <p class="card-subtitle">เลือกสินค้าแล้วกำหนดข้อมูลราคา หรือกด "บันทึก & ถัดไป" เพื่อไล่กรอกต่อเนื่องได้ทันที</p>
           </div>
 
           <div class="distributor-manager">
@@ -771,13 +963,37 @@
             </div>
 
             <div id="activeEditorSection" style="display: none;">
+              <!-- Sequential Navigator Bar -->
+              <div class="editor-nav-bar">
+                <button type="button" class="btn btn-secondary btn-sm" id="prevProductBtn" title="ไปยังสินค้าตัวก่อนหน้า">
+                  ◀️ รายการก่อนหน้า
+                </button>
+                <div style="display: flex; align-items: center; gap: 8px;">
+                  <span id="navPositionLabel" style="font-weight: 700; color: var(--ink);">ลำดับที่ 1 / 10</span>
+                  <label style="display: inline-flex; align-items: center; gap: 4px; font-size: 12px; cursor: pointer; color: var(--muted);" title="ถ้าติ๊กไว้ การกดถัดไปจะข้ามยาที่เคยกรอกราคาแล้ว เพื่อให้ไล่เฉพาะที่ยังว่างอยู่ได้เร็ว">
+                    <input type="checkbox" id="autoSkipQuotedCheckbox" checked> ข้ามรายการที่มีราคาแล้ว
+                  </label>
+                </div>
+                <button type="button" class="btn btn-primary btn-sm" id="nextProductBtn" title="บันทึกและข้ามไปรายการถัดไปทันที">
+                  บันทึก & ถัดไป ⏭️
+                </button>
+              </div>
+
               <div class="selected-med-banner">
-                <div class="selected-med-banner-title" id="editMedTitle"></div>
+                <div class="selected-med-banner-header">
+                  <div class="selected-med-banner-title" id="editMedTitle"></div>
+                  <button type="button" class="btn btn-secondary btn-sm" id="autoFillDistributorsBtn" style="font-size: 11.5px; padding: 2px 8px;" title="ดึงรายชื่อผู้จัดจำหน่ายมาตรฐานทั้งหมดลงมาเป็นแถวรอให้กรอกราคาในคลิกเดียว">
+                    🏢 ดึงรายชื่อคู่ค้ามาตรฐานครบทุกคน
+                  </button>
+                </div>
                 <div class="selected-med-banner-meta" id="editMedMeta"></div>
               </div>
 
               <div class="distributor-list-container">
-                <div class="field-label">ราคาจากผู้จัดจำหน่ายรายต่าง ๆ ของสินค้านี้</div>
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+                  <span class="field-label" style="margin: 0;">ราคาเสนอและตัวหารแปลงหน่วย (ราคาต่อหน่วย):</span>
+                  <span style="font-size: 11.5px; color: var(--muted);">กดปุ่ม Enter ในช่องราคาเพื่อบันทึกและไปตัวถัดไปได้ทันที</span>
+                </div>
                 
                 <div class="distributor-rows" id="distributorRowsContainer">
                   <!-- Dynamic distributor rows will render here -->
@@ -788,19 +1004,22 @@
                 </button>
               </div>
 
-              <div class="btn-row" style="margin-top: var(--space-3);">
-                <button type="button" class="btn btn-primary" id="saveProductQuotesBtn" style="flex: 1;">
-                  💾 บันทึกข้อมูลราคาสินค้านี้
+              <div class="btn-row" style="margin-top: var(--space-3); display: flex; gap: var(--space-2);">
+                <button type="button" class="btn btn-primary" id="saveProductQuotesBtn" style="flex: 2;">
+                  💾 บันทึกข้อมูลราคานี้
                 </button>
-                <button type="button" class="btn btn-secondary" id="cancelEditBtn">
-                  ยกเลิก
+                <button type="button" class="btn btn-accent" id="saveAndNextBtn" style="flex: 2;" title="บันทึกแล้วข้ามไปยังรายการถัดไปในคลังทันที">
+                  บันทึก & ถัดไป ⏭️
+                </button>
+                <button type="button" class="btn btn-secondary" id="cancelEditBtn" style="flex: 1;">
+                  ปิด
                 </button>
               </div>
             </div>
 
             <div id="editorEmptyState" class="empty-state">
               <strong>ยังไม่ได้เลือกรายการสินค้า</strong>
-              พิมพ์เลือกชื่อยาด้านบน หรือคลิกที่ <strong>รหัสสินค้า</strong> หรือ <strong>ชื่อยา</strong> ในตารางด้านล่าง เพื่อเปิดใช้งานตัวจัดการราคาโดยอัตโนมัติ
+              พิมพ์เลือกชื่อยาด้านบน หรือคลิกที่ <strong>รหัสสินค้า</strong> หรือ <strong>ปุ่มกรอกราคา</strong> ในตารางด้านล่าง หรือใช้ <strong style="color:var(--brand);">โหมดตารางกรอกราคาด่วน</strong> ด้านล่างเพื่อพิมพ์ลงตารางได้ทันที
             </div>
           </div>
         </section>
@@ -823,7 +1042,7 @@
         <!-- 4. Tied Prices Card -->
         <section class="card" aria-labelledby="tiedHeading">
           <div class="card-title" id="tiedHeading" style="color: var(--warning); padding-bottom: var(--space-2); border-bottom: 1px solid var(--border);">⚖️ รายการสินค้าที่รอตัดสินใจเลือกผู้จัดจำหน่าย</div>
-          <p class="card-subtitle" style="margin-top: 6px;">แสดงสินค้าที่มีเงื่อนไขอย่างใดอย่างหนึ่งดังนี้: (1) มีผู้จำหน่ายเสนอราคาถูกที่สุดเท่ากันตั้งแต่ 2 รายขึ้นไป หรือ (2) ราคาหลังรวมส่วนลดต่ำกว่าราคาดั้งเดิม (Base Price) เพื่อให้ท่านพิจารณาตัดสินใจเป็นพิเศษ</p>
+          <p class="card-subtitle" style="margin-top: 6px;">แสดงสินค้าที่มีเงื่อนไขอย่างใดอย่างหนึ่ง: (1) มีผู้จำหน่ายเสนอราคาถูกที่สุดเท่ากันตั้งแต่ 2 รายขึ้นไป หรือ (2) ราคาหลังรวมส่วนลดต่ำกว่าราคาดั้งเดิม (Base Price)</p>
           <div id="tiedLowestPricesContainer" style="margin-top: var(--space-3);">
             <!-- Dynamically populated list of tied or discount-applicable items -->
           </div>
@@ -833,9 +1052,37 @@
 
     <!-- 5. Scrollable Bottom Table Section (Independent scroll container) -->
     <section class="card scrollable-table-card" aria-labelledby="mainTableHeading">
-      <div class="card-header">
-        <h2 class="card-title" id="mainTableHeading">ตารางรายการสินค้าและข้อมูลราคาเปรียบเทียบทั้งหมด</h2>
-        <p class="card-subtitle">ท่านสามารถกดยกเลิกการแสดงผลสินค้าทีทำรายการจัดสั่งเรียบร้อยแล้วโดยคลิกที่สัญลักษณ์สั่งซื้อ (เช็กบ็อกซ์)</p>
+      <div class="card-header" style="margin-bottom: var(--space-3);">
+        <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: var(--space-2);">
+          <div>
+            <h2 class="card-title" id="mainTableHeading">ตารางรายการสินค้าและข้อมูลราคาเปรียบเทียบทั้งหมด</h2>
+            <p class="card-subtitle">สามารถเลือกสลับมุมมองระหว่าง "ตารางสรุปเปรียบเทียบ" หรือ "โหมดตารางกรอกราคาด่วน" เพื่อพิมพ์ราคาลงในช่องได้แบบ Excel</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- View Switcher & Quick Navigation Bar -->
+      <div class="view-mode-bar">
+        <div style="display: flex; align-items: center; gap: var(--space-2); flex-wrap: wrap;">
+          <span style="font-size: 13.5px; font-weight: 700; color: var(--ink);">โหมดแสดงผลตาราง:</span>
+          <div class="btn-group">
+            <button type="button" class="btn-tab active" id="viewModeMatrixBtn" title="พิมพ์ราคาทุกผู้จัดจำหน่ายลงในตารางได้โดยตรง เหมือนทำงานบน Excel">
+              ⚡ โหมดกรอกราคาด่วน (ตาราง Spreadsheet)
+            </button>
+            <button type="button" class="btn-tab" id="viewModeSummaryBtn" title="มุมมองสรุปราคาเปรียบเทียบแบบเดิม">
+              📋 มุมมองสรุปเปรียบเทียบ
+            </button>
+          </div>
+        </div>
+
+        <div style="display: flex; align-items: center; gap: var(--space-2); flex-wrap: wrap;">
+          <span class="quick-tip-badge" id="quickTipBadge">
+            💡 กรอกสูตรหารในช่องได้ทันที เช่น พิมพ์ <strong>1000/50</strong> แล้วกด Enter ระบบจะคำนวณราคาเฉลี่ยต่อแผง 20 บาทให้ทันที!
+          </span>
+          <button type="button" class="btn btn-secondary btn-sm" id="jumpNextUnquotedBtn" style="color: var(--brand); border-color: var(--brand);" title="กระโดดไปยังรายการแรกที่ยังไม่ได้กรอกราคา">
+            🎯 ไปยังรายการที่ยังไม่มีราคา
+          </button>
+        </div>
       </div>
 
       <div class="toolbar">
@@ -844,17 +1091,17 @@
             <input
               type="search"
               id="tableSearchInput"
-              placeholder="ค้นหาตามชื่อสินค้า, รหัส หรือชื่อผู้จำหน่าย..."
+              placeholder="ค้นหาชื่อสินค้า, รหัส หรือคู่ค้า..."
               aria-label="ค้นหาสินค้าหรือรหัส"
             >
           </div>
 
           <select id="statusFilter" class="filter-select" aria-label="กรองสถานะ">
             <option value="need_order">เฉพาะที่ต้องสั่ง (ยอดสั่งจริง &gt; 0) และยังไม่ได้กดสั่ง</option>
+            <option value="no_quotes">⚠️ เฉพาะรายการที่ยังไม่มีการระบุราคาผู้จำหน่าย</option>
+            <option value="has_quotes">เฉพาะรายการที่มีข้อมูลผู้จัดจำหน่ายแล้ว</option>
             <option value="ordered">เฉพาะรายการที่กดสั่งซื้อแล้ว (จัดทำรายการเสร็จ)</option>
             <option value="all">แสดงสินค้าทุกรายการในรายงาน</option>
-            <option value="has_quotes">เฉพาะรายการที่มีข้อมูลผู้จัดจำหน่ายแล้ว</option>
-            <option value="no_quotes">เฉพาะรายการที่ยังไม่มีการระบุราคาผู้จำหน่าย</option>
           </select>
         </div>
 
@@ -873,25 +1120,10 @@
       </div>
 
       <!-- Independently Scrollable Container -->
-      <div class="scrollable-table-wrapper">
-        <table>
-          <thead>
-            <tr>
-              <th style="width: 50px; text-align: center;">สั่งแล้ว</th>
-              <th class="sortable" data-sort="no">ลำดับ <span class="sort-ind" data-col="no"></span></th>
-              <th class="sortable" data-sort="code">รหัสสินค้า <span class="sort-ind" data-col="code"></span></th>
-              <th class="sortable" data-sort="name">ชื่อสินค้า / เวชภัณฑ์ <span class="sort-ind" data-col="name"></span></th>
-              <th class="sortable num" data-sort="stock">คงเหลือ <span class="sort-ind" data-col="stock"></span></th>
-              <th class="sortable num" data-sort="max">Max <span class="sort-ind" data-col="max"></span></th>
-              <th class="sortable num" data-sort="min">Min <span class="sort-ind" data-col="min"></span></th>
-              <th class="sortable num" data-sort="orderQty">ต้องสั่ง <span class="sort-ind" data-col="orderQty"></span></th>
-              <th style="width: 110px;">จำนวนสั่งจริง</th>
-              <th>หน่วย</th>
-              <th style="width: 320px;">เปรียบเทียบราคา</th>
-              <th class="sortable num" data-sort="bestCost">ราคาต่ำสุด <span class="sort-ind" data-col="bestCost"></span></th>
-              <th class="sortable num" data-sort="totalCost">รวมต้นทุน <span class="sort-ind" data-col="totalCost"></span></th>
-              <th style="text-align: center;">จัดการ</th>
-            </tr>
+      <div class="scrollable-table-wrapper" id="tableWrapper">
+        <table id="mainInventoryTable">
+          <thead id="inventoryTableHead">
+            <!-- Headers render dynamically depending on selected view mode -->
           </thead>
           <tbody id="inventoryTableBody">
             <!-- Table rows populate dynamically here -->
@@ -900,6 +1132,38 @@
       </div>
     </section>
   </main>
+
+  <!-- Modal: Paste prices from Excel -->
+  <div class="modal-overlay" id="pasteModal" style="display: none;">
+    <div class="modal-card">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-3);">
+        <h3 style="margin: 0; font-size: 18px; color: var(--ink);">📋 วางข้อมูลราคาจาก Excel (Batch Paste Prices)</h3>
+        <button type="button" class="btn btn-secondary btn-sm" id="closePasteModalBtn" style="border: none; font-size: 18px;">✕</button>
+      </div>
+      <p style="font-size: 13px; color: var(--muted); margin-top: 0; margin-bottom: var(--space-3);">
+        คุณสามารถ Copy ข้อมูล 2 หรือ 3 คอลัมน์จาก Excel มาวางที่นี่ได้ทันที โดยรองรับรูปแบบ:
+        <br>• <strong>รูปแบบ A:</strong> <code>[รหัสสินค้า]</code> &nbsp; <code>[ราคา]</code> (เลือกระบุผู้จัดจำหน่ายจากกล่องด้านล่าง)
+        <br>• <strong>รูปแบบ B:</strong> <code>[รหัสสินค้า]</code> &nbsp; <code>[ชื่อผู้จัดจำหน่าย]</code> &nbsp; <code>[ราคา]</code>
+      </p>
+
+      <div class="field" style="margin-bottom: var(--space-3);">
+        <label class="field-label" for="pasteTargetDistributor">ผู้จัดจำหน่ายเป้าหมาย (สำหรับกรณีข้อความมีเพียง รหัสสินค้า + ราคา):</label>
+        <select id="pasteTargetDistributor">
+          <!-- Populated dynamically -->
+        </select>
+      </div>
+
+      <div class="field" style="margin-bottom: var(--space-4);">
+        <label class="field-label" for="pasteTextArea">วางข้อความที่คัดลอกจาก Excel ลงที่นี่ (Ctrl+V / Cmd+V):</label>
+        <textarea id="pasteTextArea" rows="7" placeholder="เช่น:&#10;PCU00243	250&#10;PCU00275	180&#10;PCO14455	DKSH	95"></textarea>
+      </div>
+
+      <div style="display: flex; justify-content: flex-end; gap: var(--space-2);">
+        <button type="button" class="btn btn-secondary" id="cancelPasteModalBtn">ยกเลิก</button>
+        <button type="button" class="btn btn-primary" id="applyPastedPricesBtn">⚡ นำเข้าข้อมูลราคาทันที</button>
+      </div>
+    </div>
+  </div>
 
   <!-- SheetJS CDN (XLSX and CSV parser) -->
   <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
@@ -953,11 +1217,10 @@
             lastBuy: Number(p.lastBuy) || 0,
             unit: String(p.unit || '').trim(),
             orderQty: oQty,
-            actualOrderQty: oQty // Initialize actualOrderQty as default formula-based qty
+            actualOrderQty: oQty
           };
         });
       } else {
-        // Enforce actualOrderQty is initialized for all loaded products
         products.forEach(p => {
           if (p.actualOrderQty === undefined) {
             p.actualOrderQty = p.orderQty;
@@ -1020,7 +1283,7 @@
         return html;
       }
 
-      // Persistent Quote Storage structure: { [productCode]: [ { company: "Company A", price: 10 }, ... ] }
+      // Persistent Quote Storage structure: { [productCode]: [ { company: "Company A", price: 10, divisor: 1 }, ... ] }
       let supplierQuotesMap = {};
       try {
         const savedQuotes = localStorage.getItem('pharmacy_supplier_quotes_v2');
@@ -1029,6 +1292,14 @@
         }
       } catch (e) {
         console.warn("Could not load supplier quotes from localStorage.", e);
+      }
+
+      function saveQuotesState() {
+        try {
+          localStorage.setItem('pharmacy_supplier_quotes_v2', JSON.stringify(supplierQuotesMap));
+        } catch (e) {
+          console.warn("Could not write supplier quotes to localStorage", e);
+        }
       }
 
       // Persistent Tied Supplier Selection structure: { [productCode]: "Selected Company Name" }
@@ -1073,6 +1344,7 @@
       let selectedProductCode = null;
       let sortCol = 'actualOrderQty';
       let sortDir = 'desc';
+      let activeViewMode = 'matrix'; // 'matrix' (Quick Price Matrix) or 'summary' (Overview)
 
       // Bind UI elements
       const fileInput = document.getElementById('fileInput');
@@ -1089,15 +1361,35 @@
       const distributorRowsContainer = document.getElementById('distributorRowsContainer');
       const addDistRowBtn = document.getElementById('addDistRowBtn');
       const saveProductQuotesBtn = document.getElementById('saveProductQuotesBtn');
+      const saveAndNextBtn = document.getElementById('saveAndNextBtn');
+      const prevProductBtn = document.getElementById('prevProductBtn');
+      const nextProductBtn = document.getElementById('nextProductBtn');
+      const navPositionLabel = document.getElementById('navPositionLabel');
+      const autoSkipQuotedCheckbox = document.getElementById('autoSkipQuotedCheckbox');
+      const autoFillDistributorsBtn = document.getElementById('autoFillDistributorsBtn');
       const cancelEditBtn = document.getElementById('cancelEditBtn');
+      const editorProgressBadge = document.getElementById('editorProgressBadge');
 
       const supplierRecommendationsContainer = document.getElementById('supplierRecommendationsContainer');
       const tableSearchInput = document.getElementById('tableSearchInput');
       const statusFilter = document.getElementById('statusFilter');
+      const inventoryTableHead = document.getElementById('inventoryTableHead');
       const inventoryTableBody = document.getElementById('inventoryTableBody');
       const clearOrdersBtn = document.getElementById('clearOrdersBtn');
       const restoreOrdersBtn = document.getElementById('restoreOrdersBtn');
       const tableFileInput = document.getElementById('tableFileInput');
+      const viewModeMatrixBtn = document.getElementById('viewModeMatrixBtn');
+      const viewModeSummaryBtn = document.getElementById('viewModeSummaryBtn');
+      const jumpNextUnquotedBtn = document.getElementById('jumpNextUnquotedBtn');
+
+      // Modal elements
+      const openPasteModalBtn = document.getElementById('openPasteModalBtn');
+      const pasteModal = document.getElementById('pasteModal');
+      const closePasteModalBtn = document.getElementById('closePasteModalBtn');
+      const cancelPasteModalBtn = document.getElementById('cancelPasteModalBtn');
+      const applyPastedPricesBtn = document.getElementById('applyPastedPricesBtn');
+      const pasteTargetDistributor = document.getElementById('pasteTargetDistributor');
+      const pasteTextArea = document.getElementById('pasteTextArea');
 
       // Tab elements
       const tabUploadBtn = document.getElementById('tabUploadBtn');
@@ -1136,28 +1428,6 @@
           clearTimeout(timer);
           timer = setTimeout(() => func.apply(this, args), delay);
         };
-      }
-
-      // Match medicine helper
-      function findMatchingItem(inputStr) {
-        const clean = String(inputStr || '').trim();
-        if (!clean) return null;
-
-        const codeMatch = clean.match(/^\[([^\]]+)\]\s*(.*)$/);
-        if (codeMatch) {
-          const code = codeMatch[1].trim().toLowerCase();
-          const byCode = products.find(it => it.code.toLowerCase() === code);
-          if (byCode) return byCode;
-        }
-
-        const lower = clean.toLowerCase();
-        return (
-          products.find(it => it.code.toLowerCase() === lower) ||
-          products.find(it => it.name.toLowerCase() === lower) ||
-          products.find(it => `[${it.code}] ${it.name}`.toLowerCase() === lower) ||
-          products.find(it => item.name.toLowerCase().includes(lower) || item.code.toLowerCase().includes(lower)) ||
-          null
-        );
       }
 
       // --- Autocomplete search and selection ---
@@ -1201,8 +1471,42 @@
         }
       });
 
-      // --- Supplier row generator ---
-      function loadProductIntoEditor(code) {
+      // --- Sequential Navigation Calculation ---
+      function getActiveProductListForSequence() {
+        // Return products needing order, or filtered based on skip quoted checkbox
+        const skipQuoted = autoSkipQuotedCheckbox.checked;
+        return products.filter(p => {
+          if (p.actualOrderQty <= 0 && p.orderQty <= 0) return false;
+          if (skipQuoted) {
+            const quotes = supplierQuotesMap[p.code] || [];
+            return quotes.length === 0;
+          }
+          return true;
+        });
+      }
+
+      function updateEditorNavigatorState() {
+        if (!selectedProductCode) return;
+        const seqList = getActiveProductListForSequence();
+        const currentIdx = seqList.findIndex(p => p.code === selectedProductCode);
+        
+        const totalItemsNeedingPrices = products.filter(p => (p.actualOrderQty > 0 || p.orderQty > 0) && (!supplierQuotesMap[p.code] || supplierQuotesMap[p.code].length === 0)).length;
+        editorProgressBadge.style.display = 'inline-block';
+        editorProgressBadge.textContent = `ยังขาดราคาอีก ${totalItemsNeedingPrices} รายการ`;
+
+        if (currentIdx !== -1) {
+          navPositionLabel.textContent = `รายการที่ ${currentIdx + 1} / ${seqList.length}`;
+          prevProductBtn.disabled = currentIdx === 0;
+          nextProductBtn.disabled = currentIdx >= seqList.length - 1;
+        } else {
+          navPositionLabel.textContent = `กำลังแก้ไขสินค้าพิเศษ`;
+          prevProductBtn.disabled = false;
+          nextProductBtn.disabled = false;
+        }
+      }
+
+      // --- Supplier row generator inside Editor ---
+      function loadProductIntoEditor(code, autoPopulateDefaults = false) {
         const prod = products.find(p => p.code === code);
         if (!prod) return;
 
@@ -1212,13 +1516,14 @@
           <span>ยอดคงเหลือ: <strong>${formatNumber(prod.stock)}</strong> ${escapeHtml(prod.unit)}</span> | 
           <span>Stock Max: <strong>${formatNumber(prod.max)}</strong></span> | 
           <span>Stock Min: <strong>${formatNumber(prod.min)}</strong></span> | 
-          <div style="margin-top:8px; display:flex; gap:12px; flex-wrap:wrap;">
+          <div style="margin-top:6px; display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
             <span class="pill-badge not-order-pill">
-              ยอดต้องสั่งตามสูตร (Max-Min): <strong>${formatNumber(prod.orderQty)}</strong>
+              ยอดต้องสั่งตามสูตร: <strong>${formatNumber(prod.orderQty)}</strong>
             </span>
             <span class="pill-badge saving-pill">
-              จำนวนสั่งจริงปัจจุบัน: <strong>${formatNumber(prod.actualOrderQty)} ${escapeHtml(prod.unit)}</strong>
+              จำนวนสั่งจริง: <strong>${formatNumber(prod.actualOrderQty)} ${escapeHtml(prod.unit)}</strong>
             </span>
+            ${prod.lastBuy > 0 ? `<span style="font-size:12px; color:var(--muted);">ซื้อล่าสุด: ${formatNumber(prod.lastBuy)}</span>` : ''}
           </div>
         `;
 
@@ -1227,20 +1532,54 @@
         
         if (existingQuotes.length > 0) {
           existingQuotes.forEach(q => {
-            addDistributorRow(q.company, q.price);
+            addDistributorRow(q.company, q.price, q.divisor || 1);
           });
         } else {
-          addDistributorRow('', '');
-          addDistributorRow('', '');
+          // If no quotes yet, auto-populate rows with registered standard distributors for maximum speed!
+          if (distributorsList.length > 0) {
+            distributorsList.forEach(d => {
+              addDistributorRow(d.name, '', 1);
+            });
+          } else {
+            addDistributorRow('', '', 1);
+            addDistributorRow('', '', 1);
+          }
         }
 
         editorEmptyState.style.display = 'none';
         activeEditorSection.style.display = 'block';
+
+        updateEditorNavigatorState();
+
+        // Focus first price input
+        setTimeout(() => {
+          const firstPriceInput = distributorRowsContainer.querySelector('.dist-price');
+          if (firstPriceInput) {
+            firstPriceInput.focus();
+            firstPriceInput.select();
+          }
+        }, 80);
+
+        // Highlight active row in main table
+        highlightRowInTable(code);
       }
 
-      function addDistributorRow(company = '', price = '') {
+      function highlightRowInTable(code) {
+        document.querySelectorAll('#inventoryTableBody tr').forEach(r => r.classList.remove('active-edit-row'));
+        const targetRow = document.querySelector(`#inventoryTableBody tr[data-code="${code}"]`);
+        if (targetRow) {
+          targetRow.classList.add('active-edit-row');
+        }
+      }
+
+      function addDistributorRow(company = '', price = '', divisor = 1) {
         const row = document.createElement('div');
         row.className = 'distributor-row';
+        row.style.display = 'grid';
+        row.style.gridTemplateColumns = '1fr 110px auto 60px 44px';
+        row.style.gap = '6px';
+        row.style.alignItems = 'center';
+        
         row.innerHTML = `
           <div>
             <select class="dist-company">
@@ -1248,35 +1587,65 @@
             </select>
           </div>
           <div>
-            <input type="number" class="dist-price" placeholder="ราคาต้นทุน" step="0.01" min="0" value="${price}">
+            <input type="number" class="dist-price" placeholder="ราคาต่อหน่วย" step="0.01" min="0" value="${price}" title="ราคารวมเสนอขาย">
+          </div>
+          <div style="color: var(--muted); font-weight: bold; text-align: center;">/</div>
+          <div>
+            <input type="number" class="dist-divisor" placeholder="ตัวหาร" min="1" value="${divisor || 1}" title="จำนวนหน่วยย่อยต่อกล่อง (เช่น 50 แผง)" style="text-align: center;">
           </div>
           <div style="text-align: center;">
-            <button type="button" class="btn btn-danger btn-sm delete-row-btn" title="ลบผู้จัดจำหน่ายนี้">✕</button>
+            <button type="button" class="btn btn-danger btn-sm delete-row-btn" title="ลบแถวนี้">✕</button>
           </div>
         `;
+
+        // Keydown enter navigation
+        const priceInput = row.querySelector('.dist-price');
+        priceInput.addEventListener('keydown', function(e) {
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            // If there is a next row, focus next row price input; else trigger Save and Next
+            const nextRow = row.nextElementSibling;
+            if (nextRow && nextRow.querySelector('.dist-price')) {
+              nextRow.querySelector('.dist-price').focus();
+              nextRow.querySelector('.dist-price').select();
+            } else {
+              saveAndAdvanceNext();
+            }
+          }
+        });
 
         row.querySelector('.delete-row-btn').addEventListener('click', function() {
           row.remove();
           if (distributorRowsContainer.children.length === 0) {
-            addDistributorRow('', '');
+            addDistributorRow('', '', 1);
           }
         });
 
         distributorRowsContainer.appendChild(row);
       }
 
+      autoFillDistributorsBtn.addEventListener('click', () => {
+        distributorsList.forEach(d => {
+          const exists = Array.from(distributorRowsContainer.querySelectorAll('.dist-company')).some(s => s.value.toLowerCase().trim() === d.name.toLowerCase().trim());
+          if (!exists) {
+            addDistributorRow(d.name, '', 1);
+          }
+        });
+      });
+
       addDistRowBtn.addEventListener('click', () => {
-        addDistributorRow('', '');
+        addDistributorRow('', '', 1);
       });
 
       cancelEditBtn.addEventListener('click', () => {
         activeEditorSection.style.display = 'none';
         editorEmptyState.style.display = 'block';
         selectedProductCode = null;
+        highlightRowInTable(null);
       });
 
-      saveProductQuotesBtn.addEventListener('click', () => {
-        if (!selectedProductCode) return;
+      function saveCurrentEditorQuotes() {
+        if (!selectedProductCode) return false;
 
         const rows = distributorRowsContainer.querySelectorAll('.distributor-row');
         const newQuotes = [];
@@ -1284,11 +1653,13 @@
         rows.forEach(r => {
           const compVal = r.querySelector('.dist-company').value.trim();
           const priceVal = parseFloat(r.querySelector('.dist-price').value);
+          const divisorVal = parseFloat(r.querySelector('.dist-divisor').value) || 1;
 
           if (compVal && !isNaN(priceVal) && priceVal >= 0) {
             newQuotes.push({
               company: compVal,
-              price: priceVal
+              price: priceVal,
+              divisor: divisorVal
             });
           }
         });
@@ -1299,17 +1670,67 @@
           delete supplierQuotesMap[selectedProductCode];
         }
 
-        try {
-          localStorage.setItem('pharmacy_supplier_quotes_v2', JSON.stringify(supplierQuotesMap));
-        } catch (e) {
-          console.warn("Could not write to localStorage.", e);
+        saveQuotesState();
+        renderAll();
+        return true;
+      }
+
+      function saveAndAdvanceNext() {
+        if (!selectedProductCode) return;
+        const currentCode = selectedProductCode;
+        saveCurrentEditorQuotes();
+
+        const seqList = getActiveProductListForSequence();
+        let currentIdx = seqList.findIndex(p => p.code === currentCode);
+        
+        let nextItem = null;
+        if (currentIdx !== -1 && currentIdx + 1 < seqList.length) {
+          nextItem = seqList[currentIdx + 1];
+        } else if (seqList.length > 0 && currentIdx === -1) {
+          nextItem = seqList[0];
         }
 
+        if (nextItem) {
+          loadProductIntoEditor(nextItem.code);
+        } else {
+          // If no more items in sequence
+          alert("🎉 ยอดเยี่ยมมาก! ท่านได้กรอกราคาสินค้าครบตามเงื่อนไขที่เลือกเรียบร้อยแล้ว");
+          activeEditorSection.style.display = 'none';
+          editorEmptyState.style.display = 'block';
+          selectedProductCode = null;
+        }
+      }
+
+      saveProductQuotesBtn.addEventListener('click', () => {
+        saveCurrentEditorQuotes();
         activeEditorSection.style.display = 'none';
         editorEmptyState.style.display = 'block';
         selectedProductCode = null;
+      });
 
-        renderAll();
+      saveAndNextBtn.addEventListener('click', saveAndAdvanceNext);
+
+      nextProductBtn.addEventListener('click', saveAndAdvanceNext);
+
+      prevProductBtn.addEventListener('click', () => {
+        if (!selectedProductCode) return;
+        saveCurrentEditorQuotes();
+        const seqList = getActiveProductListForSequence();
+        const currentIdx = seqList.findIndex(p => p.code === selectedProductCode);
+        if (currentIdx > 0) {
+          loadProductIntoEditor(seqList[currentIdx - 1].code);
+        }
+      });
+
+      // Jump to next unquoted item
+      jumpNextUnquotedBtn.addEventListener('click', () => {
+        const unquoted = products.find(p => (p.actualOrderQty > 0 || p.orderQty > 0) && (!supplierQuotesMap[p.code] || supplierQuotesMap[p.code].length === 0));
+        if (unquoted) {
+          loadProductIntoEditor(unquoted.code);
+          document.getElementById('priceEditorCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        } else {
+          alert("ทุกรายการสินค้าที่มียอดสั่งซื้อ มีข้อมูลราคาเรียบร้อยแล้ว!");
+        }
       });
 
       // Returns quotes sorted by their effective price (after any discount is applied)
@@ -1319,10 +1740,17 @@
         const enrichedQuotes = quotes.map(q => {
           const distDef = distributorsList.find(d => d.name.toLowerCase().trim() === q.company.toLowerCase().trim());
           const discountPercent = distDef ? distDef.discountPercent : 0;
-          const discountedPrice = discountPercent > 0 ? q.price * (1 - discountPercent / 100) : q.price;
+          
+          // Calculate unit price from divisor
+          const divisor = Number(q.divisor) || 1;
+          const unitPrice = q.price / divisor;
+          const discountedPrice = discountPercent > 0 ? unitPrice * (1 - discountPercent / 100) : unitPrice;
+          
           return {
             company: q.company,
-            price: q.price, // Base price
+            price: unitPrice, // overwrites with normalized unit cost so everything works dynamically
+            rawPrice: q.price,
+            divisor: divisor,
             discountPercent: discountPercent,
             effectivePrice: discountedPrice
           };
@@ -1338,15 +1766,11 @@
         const tiedItemsList = [];
 
         const enrichedItems = products.map(item => {
-          const quotes = getQuotesForItem(item); // Already sorted by effectivePrice
+          const quotes = getQuotesForItem(item);
           let bestQuote = null;
-          let sortedQuotes = [];
+          let sortedQuotes = quotes;
 
-          if (quotes.length > 0) {
-            sortedQuotes = quotes;
-          }
-
-          const orderQty = item.actualOrderQty; // Use actualOrderQty for calculations!
+          const orderQty = item.actualOrderQty;
           let bestCost = null;
           let totalCost = null;
           let isTied = false;
@@ -1357,13 +1781,9 @@
 
           if (sortedQuotes.length > 0) {
             const lowestEffectivePrice = sortedQuotes[0].effectivePrice;
-            
-            // Find any quote that matches the lowest effective price
             const tiedQuotes = sortedQuotes.filter(q => Math.abs(q.effectivePrice - lowestEffectivePrice) < 0.001);
             const userSelection = selectedTiedSuppliersMap[item.code];
 
-            // 1. Tie: Multiple suppliers share the lowest effective price
-            // 2. Discounted price is lower than the base price (of the selected winner or any quote)
             const winnerCandidate = tiedQuotes[0];
             const isWinnerDiscounted = winnerCandidate.discountPercent > 0;
 
@@ -1401,19 +1821,14 @@
               });
 
             } else if (isWinnerDiscounted && orderQty > 0 && !isOrdered) {
-              // Not tied in effective price, but the winner has a discount (discountedPrice < basePrice)
-              // To fulfill the user's second requirement: "discounted price ต่ำกว่า base price มาแสดงให้เลือกตัดสินใจ"
-              // Let's also place it in the selection pending section if the user hasn't explicitly clicked/confirmed or wants to review.
-              // To make it flexible, we display it as a choice. The user can either confirm/choose or it defaults to the winner.
               hasAppliedDiscountTie = true;
-              tiedCompanies = sortedQuotes.map(q => q.company); // Offer all competing options
+              tiedCompanies = sortedQuotes.map(q => q.company);
 
               if (userSelection) {
                 bestQuote = sortedQuotes.find(q => q.company === userSelection);
                 bestCost = bestQuote.effectivePrice;
                 totalCost = orderQty * bestCost;
               } else {
-                // If they haven't chosen, let's automatically pre-select the best option but keep it in the list for awareness
                 bestQuote = winnerCandidate;
                 bestCost = bestQuote.effectivePrice;
                 totalCost = orderQty * bestCost;
@@ -1439,7 +1854,6 @@
               });
 
             } else {
-              // Standard winner selection
               bestQuote = sortedQuotes[0];
               bestCost = bestQuote ? bestQuote.effectivePrice : null;
               totalCost = bestCost !== null ? orderQty * bestCost : null;
@@ -1453,7 +1867,6 @@
             savedAmount = orderQty * Math.max(0, worstQuote.effectivePrice - bestQuote.effectivePrice);
           }
 
-          // Accumulate orders for the winner
           if (bestQuote && orderQty > 0) {
             const sName = bestQuote.company;
             if (!supplierGroups[sName]) {
@@ -1492,7 +1905,6 @@
       }
 
       function renderSupplierPlans(supplierGroups) {
-        // Prepare groups and calculate dynamic totals depending on discount thresholds
         const calculatedGroups = Object.values(supplierGroups).map(g => {
           const distDef = distributorsList.find(d => d.name.toLowerCase().trim() === g.company.toLowerCase().trim());
           const minPurchase = distDef ? distDef.minPurchase : 0;
@@ -1521,7 +1933,7 @@
           supplierRecommendationsContainer.innerHTML = `
             <div class="empty-state">
               <strong>ยังไม่มีแผนคำแนะนำเปรียบเทียบราคา</strong>
-              ระบุคู่ค้าและราคาต้นทุน ระบบจะคำนวณและแนะนำบริษัทจัดซื้อที่คุ้มค่าที่สุดให้คุณที่นี่โดยอัตโนมัติ
+              ระบุคู่ค้าและราคาต้นทุนในตารางด้านล่าง ระบบจะคำนวณและแนะนำบริษัทจัดซื้อที่คุ้มค่าที่สุดให้คุณที่นี่โดยอัตโนมัติ
             </div>
           `;
           return;
@@ -1542,6 +1954,12 @@
                 ? `<button type="button" class="btn btn-secondary btn-sm toggle-order-btn" data-code="${escapeHtml(entry.productCode)}" style="padding: 3px 6px; font-size: 11px; border-color: var(--danger); color: var(--danger); font-weight: bold;" title="ยกเลิกสถานะสั่งซื้อ กลับสู่รายการค้างส่ง">↩️ ยกเลิก</button>`
                 : `<button type="button" class="btn btn-primary btn-sm toggle-order-btn" data-code="${escapeHtml(entry.productCode)}" style="padding: 3px 6px; font-size: 11px; background: var(--brand); color: #fff; font-weight: bold;" title="ทำเครื่องหมายสั่งซื้อเรียบร้อยแล้ว">✓ สั่งแล้ว</button>`;
 
+              // Retrieve the raw quote to see if divisor is applied
+              const matchedQuote = (supplierQuotesMap[entry.productCode] || []).find(q => q.company.toLowerCase().trim() === g.company.toLowerCase().trim());
+              const divText = matchedQuote && matchedQuote.divisor > 1 
+                ? `<div style="font-size: 11px; color: var(--muted); font-weight: normal;">(จากราคา ${formatCurrency(matchedQuote.price)}/${matchedQuote.divisor})</div>`
+                : '';
+
               return `
                 <tr ${rowStyle}>
                   <td>
@@ -1560,7 +1978,10 @@
                     >
                     ${escapeHtml(entry.unit)}
                   </td>
-                  <td class="num">${formatCurrency(currentPrice)} ฿</td>
+                  <td class="num">
+                    <strong>${formatCurrency(currentPrice)} ฿</strong>
+                    ${divText}
+                  </td>
                   <td class="num"><strong>${formatCurrency(currentTotal)} ฿</strong></td>
                   <td>
                     ${entry.saved > 0 ? `<span class="pill-badge saving-pill">ประหยัด ${formatCurrency(entry.saved)} ฿</span>` : `<span style="font-size:12px; color: var(--muted);">ราคาดีที่สุด</span>`}
@@ -1723,10 +2144,16 @@
           if (entry.companyPrices && entry.companyPrices.length > 0) {
             pricesListHtml = entry.companyPrices.map(cp => {
               const basePriceInfo = cp.discountPercent > 0 ? `<span style="font-size: 11px; text-decoration: line-through; color: var(--muted); margin-left: 4px;">(${formatCurrency(cp.basePrice)} ฿)</span>` : '';
+              
+              const rawQuote = (supplierQuotesMap[entry.code] || []).find(q => q.company.toLowerCase().trim() === cp.company.toLowerCase().trim());
+              const divBreakdown = rawQuote && rawQuote.divisor > 1 
+                ? `<span style="font-size: 11px; color: var(--muted); font-weight: normal;"> (${formatCurrency(rawQuote.price)}/${rawQuote.divisor})</span>`
+                : '';
+
               return `
                 <div style="font-size: 12.5px; margin-bottom: 2px; text-align: left;">
                   <span style="font-weight: 600;">${escapeHtml(cp.company)}:</span>
-                  <span style="color: var(--success); font-weight: 700;">${formatCurrency(cp.price)} ฿</span>${basePriceInfo}
+                  <span style="color: var(--success); font-weight: 700;">${formatCurrency(cp.price)} ฿</span>${divBreakdown}${basePriceInfo}
                 </div>
               `;
             }).join('');
@@ -1790,7 +2217,72 @@
         });
       }
 
+      // --- Render Table Headers dynamically ---
+      function renderTableHeaders() {
+        if (activeViewMode === 'matrix') {
+          // Matrix Mode Headers: includes dynamic columns for each standard distributor!
+          const distCols = distributorsList.map(d => {
+            const discText = d.discountPercent > 0 ? ` <span style="color:var(--brand); font-size:11px;">(-${d.discountPercent}%)</span>` : '';
+            return `<th style="text-align: right; min-width: 100px;">🏢 ${escapeHtml(d.name)}${discText}</th>`;
+          }).join('');
+
+          inventoryTableHead.innerHTML = `
+            <tr>
+              <th style="width: 44px; text-align: center;">สั่งแล้ว</th>
+              <th class="sortable" data-sort="no" style="width: 45px;">No <span class="sort-ind" data-col="no"></span></th>
+              <th class="sortable" data-sort="code" style="width: 100px;">รหัส <span class="sort-ind" data-col="code"></span></th>
+              <th class="sortable" data-sort="name" style="min-width: 220px;">ชื่อสินค้า / เวชภัณฑ์ <span class="sort-ind" data-col="name"></span></th>
+              <th class="sortable num" data-sort="stock" style="width: 70px;">คงเหลือ <span class="sort-ind" data-col="stock"></span></th>
+              <th class="sortable num" data-sort="orderQty" style="width: 70px;">ต้องสั่ง <span class="sort-ind" data-col="orderQty"></span></th>
+              <th style="width: 95px; text-align: right;">สั่งจริง</th>
+              <th style="width: 55px;">หน่วย</th>
+              ${distCols}
+              <th class="sortable num" data-sort="bestCost" style="min-width: 95px;">ต่ำสุด <span class="sort-ind" data-col="bestCost"></span></th>
+              <th class="sortable num" data-sort="totalCost" style="min-width: 100px;">รวมทุน <span class="sort-ind" data-col="totalCost"></span></th>
+              <th style="text-align: center; width: 70px;">ตัวจัดการ</th>
+            </tr>
+          `;
+        } else {
+          // Overview Summary Mode Headers
+          inventoryTableHead.innerHTML = `
+            <tr>
+              <th style="width: 50px; text-align: center;">สั่งแล้ว</th>
+              <th class="sortable" data-sort="no">ลำดับ <span class="sort-ind" data-col="no"></span></th>
+              <th class="sortable" data-sort="code">รหัสสินค้า <span class="sort-ind" data-col="code"></span></th>
+              <th class="sortable" data-sort="name">ชื่อสินค้า / เวชภัณฑ์ <span class="sort-ind" data-col="name"></span></th>
+              <th class="sortable num" data-sort="stock">คงเหลือ <span class="sort-ind" data-col="stock"></span></th>
+              <th class="sortable num" data-sort="max">Max <span class="sort-ind" data-col="max"></span></th>
+              <th class="sortable num" data-sort="min">Min <span class="sort-ind" data-col="min"></span></th>
+              <th class="sortable num" data-sort="orderQty">ต้องสั่ง <span class="sort-ind" data-col="orderQty"></span></th>
+              <th style="width: 100px;">จำนวนสั่งจริง</th>
+              <th>หน่วย</th>
+              <th style="width: 310px;">เปรียบเทียบราคา</th>
+              <th class="sortable num" data-sort="bestCost">ราคาต่ำสุด <span class="sort-ind" data-col="bestCost"></span></th>
+              <th class="sortable num" data-sort="totalCost">รวมต้นทุน <span class="sort-ind" data-col="totalCost"></span></th>
+              <th style="text-align: center;">จัดการ</th>
+            </tr>
+          `;
+        }
+
+        // Attach sort listeners to newly rendered headers
+        inventoryTableHead.querySelectorAll('th.sortable').forEach(th => {
+          th.addEventListener('click', function() {
+            const col = this.getAttribute('data-sort');
+            if (sortCol === col) {
+              sortDir = sortDir === 'asc' ? 'desc' : 'asc';
+            } else {
+              sortCol = col;
+              sortDir = (col === 'name' || col === 'code' || col === 'no') ? 'asc' : 'desc';
+            }
+            const { enrichedItems } = getCalculations();
+            renderInventoryTable(enrichedItems);
+          });
+        });
+      }
+
       function renderInventoryTable(enrichedItems) {
+        renderTableHeaders();
+
         const query = tableSearchInput.value.trim().toLowerCase();
         const status = statusFilter.value;
 
@@ -1804,7 +2296,6 @@
           }
 
           if (status === 'need_order') {
-            // Must need order (actualOrderQty > 0) AND must not be marked as ordered yet
             if (row.actualOrderQty <= 0 || row.isOrdered) return false;
           }
           if (status === 'ordered') {
@@ -1845,10 +2336,12 @@
           }
         });
 
+        const totalCols = activeViewMode === 'matrix' ? (11 + distributorsList.length) : 14;
+
         if (filtered.length === 0) {
           inventoryTableBody.innerHTML = `
             <tr>
-              <td colspan="14">
+              <td colspan="${totalCols}">
                 <div class="empty-state" style="border:none;">
                   <strong>ไม่พบรายการสินค้าที่ตรงเงื่อนไข</strong>
                   ลองใช้คำค้นหาอื่น หรือปรับตัวกรองสถานะด้านบน
@@ -1859,86 +2352,185 @@
           return;
         }
 
-        inventoryTableBody.innerHTML = filtered.map(row => {
-          const isNeedOrder = row.actualOrderQty > 0;
-          const qtyBadgeClass = isNeedOrder ? 'qty-badge qty-positive' : 'qty-badge qty-zero';
+        if (activeViewMode === 'matrix') {
+          // --- Quick Matrix Render Mode ---
+          inventoryTableBody.innerHTML = filtered.map((row, rIdx) => {
+            const isNeedOrder = row.actualOrderQty > 0;
+            const checkIcon = row.isOrdered ? '✅' : '⬜';
+            const checkTitle = row.isOrdered ? 'คลิกเพื่อกู้คืนสู่รายการค้างส่ง' : 'คลิกเพื่อระบุว่ากดสั่งซื้อยานี้เรียบร้อยแล้ว';
 
-          let supplierComparisonsHtml = `<span class="no-quote-tag">ยังไม่มีการกรอกราคา</span>`;
-          if (row.quotes.length > 0) {
-            const quotesHtml = row.quotes.map((q, idx) => {
-              const isWinner = row.bestQuote ? (q.company === row.bestQuote.company) : false;
-              const discountText = q.discountPercent > 0 
-                ? `<span class="comp-discount-info">ลดพิเศษ ${q.discountPercent}% (สุทธิ: ${formatCurrency(q.effectivePrice)} ฿)</span>`
-                : '';
-              
+            // Generate distributor cells
+            const distCells = distributorsList.map((dist, cIdx) => {
+              const matchedQuote = row.quotes.find(q => q.company.toLowerCase().trim() === dist.name.toLowerCase().trim());
+              const val = matchedQuote ? (matchedQuote.divisor > 1 ? `${matchedQuote.rawPrice}/${matchedQuote.divisor}` : matchedQuote.rawPrice) : '';
+              const isWinner = row.bestQuote && (dist.name.toLowerCase().trim() === row.bestQuote.company.toLowerCase().trim());
+              const winnerClass = isWinner ? 'is-winner' : (val !== '' ? 'has-value' : '');
+
+              let effSubtext = '';
+              if (matchedQuote) {
+                const distDef = distributorsList.find(d => d.name.toLowerCase().trim() === dist.name.toLowerCase().trim());
+                const discPercent = distDef ? distDef.discountPercent : 0;
+                const costToShow = discPercent > 0 ? matchedQuote.effectivePrice : matchedQuote.price;
+                
+                if (matchedQuote.divisor > 1 || discPercent > 0) {
+                  effSubtext = `<span class="matrix-subtext">เฉลี่ย ${formatCurrency(costToShow)} ฿</span>`;
+                }
+              }
+
               return `
-                <div class="comparison-item ${isWinner ? 'cheapest' : ''}">
-                  <div class="comp-names-row">
-                    <span>${isWinner ? '🏆 ' : ''}${escapeHtml(q.company)}</span>
-                    <span><strong>${formatCurrency(q.price)} ฿</strong></span>
+                <td style="text-align: right; vertical-align: middle;">
+                  <div class="matrix-input-container">
+                    <input
+                      type="text"
+                      class="matrix-input ${winnerClass}"
+                      data-product-code="${escapeHtml(row.code)}"
+                      data-dist-name="${escapeHtml(dist.name)}"
+                      data-row-idx="${rIdx}"
+                      data-col-idx="${cIdx}"
+                      value="${val}"
+                      placeholder="—"
+                      title="ราคา ${escapeHtml(dist.name)} สำหรับ ${escapeHtml(row.name)} (พิมพ์สูตรเช่น 1000/50 ได้)"
+                    >
+                    ${effSubtext}
                   </div>
-                  ${discountText}
-                </div>
+                </td>
               `;
             }).join('');
-            
-            let statusBanner = '';
-            if (row.isTied && isNeedOrder && !row.isOrdered) {
-              if (row.bestQuote) {
-                statusBanner = `<div style="font-size:12px; color:var(--success); font-weight:700; margin-bottom: 2px;">✓ เลือกสั่งจาก: ${escapeHtml(row.bestQuote.company)}</div>`;
-              } else {
-                statusBanner = `<div style="font-size:12px; color:var(--warning); font-weight:700; margin-bottom: 2px;">⚖️ รอตัดสินใจผู้จัดจำหน่าย (ดูด้านบน)</div>`;
+
+            return `
+              <tr data-code="${escapeHtml(row.code)}" class="${row.bestQuote ? 'highlight-row' : ''} ${row.isOrdered ? 'ordered-row' : ''}">
+                <td style="text-align: center;">
+                  <button type="button" class="order-check-btn" data-toggle-ordered="${escapeHtml(row.code)}" title="${checkTitle}">
+                    ${checkIcon}
+                  </button>
+                </td>
+                <td class="num" style="color:var(--muted);">${row.no}</td>
+                <td class="code-text clickable-cell" data-edit-code="${escapeHtml(row.code)}" title="คลิกเพื่อเปิดหน้าต่างแก้ไขราคาเต็ม">${escapeHtml(row.code)}</td>
+                <td class="clickable-cell med-title-cell" data-edit-code="${escapeHtml(row.code)}" title="คลิกเพื่อเปิดหน้าต่างแก้ไขราคาเต็ม">
+                  <strong style="color: var(--ink);">${escapeHtml(row.name)}</strong>
+                </td>
+                <td class="num">${formatNumber(row.stock)}</td>
+                <td class="num" style="font-weight:600; color:var(--brand);">${formatNumber(row.orderQty)}</td>
+                <td class="num">
+                  <input
+                    type="number"
+                    class="table-actual-qty"
+                    data-code="${escapeHtml(row.code)}"
+                    min="0"
+                    style="width: 72px; text-align: right; padding: 4px 6px; border: 1px solid var(--border-strong); border-radius: var(--radius-sm);"
+                    value="${row.actualOrderQty}"
+                  >
+                </td>
+                <td style="font-size:12px; color:var(--muted);">${escapeHtml(row.unit)}</td>
+                ${distCells}
+                <td class="num success-text">${row.bestCost !== null ? formatCurrency(row.bestCost) + ' ฿' : '—'}</td>
+                <td class="num" style="font-weight:700;">${row.totalCost !== null ? formatCurrency(row.totalCost) + ' ฿' : '—'}</td>
+                <td style="text-align: center;">
+                  <button
+                    type="button"
+                    class="btn btn-secondary btn-sm"
+                    data-edit-code="${escapeHtml(row.code)}"
+                    style="padding: 3px 6px; font-size: 11px;"
+                    title="เปิดหน้าต่างแก้ไขแบบละเอียด"
+                  >
+                    ✏️ รายละเอียด
+                  </button>
+                </td>
+              </tr>
+            `;
+          }).join('');
+
+          // Bind Matrix Keyboard Navigation (Arrow keys + Enter/Tab)
+          setupMatrixKeyboardNavigation();
+
+        } else {
+          // --- Overview Summary Render Mode ---
+          inventoryTableBody.innerHTML = filtered.map(row => {
+            const isNeedOrder = row.actualOrderQty > 0;
+
+            let supplierComparisonsHtml = `<span class="no-quote-tag">ยังไม่มีการกรอกราคา</span>`;
+            if (row.quotes.length > 0) {
+              const quotesHtml = row.quotes.map((q) => {
+                const isWinner = row.bestQuote ? (q.company === row.bestQuote.company) : false;
+                
+                // Show raw price breakdown if package divisor > 1
+                const priceBreakdown = q.divisor > 1 
+                  ? `<span><strong>${formatCurrency(q.rawPrice)} ฿ / ${q.divisor} = ${formatCurrency(q.price)} ฿</strong></span>`
+                  : `<span><strong>${formatCurrency(q.price)} ฿</strong></span>`;
+
+                const discountText = q.discountPercent > 0 
+                  ? `<span class="comp-discount-info">ลดพิเศษ ${q.discountPercent}% (สุทธิ: ${formatCurrency(q.effectivePrice)} ฿)</span>`
+                  : '';
+                
+                return `
+                  <div class="comparison-item ${isWinner ? 'cheapest' : ''}">
+                    <div class="comp-names-row">
+                      <span>${isWinner ? '🏆 ' : ''}${escapeHtml(q.company)}</span>
+                      ${priceBreakdown}
+                    </div>
+                    ${discountText}
+                  </div>
+                `;
+              }).join('');
+              
+              let statusBanner = '';
+              if (row.isTied && isNeedOrder && !row.isOrdered) {
+                if (row.bestQuote) {
+                  statusBanner = `<div style="font-size:12px; color:var(--success); font-weight:700; margin-bottom: 2px;">✓ เลือกสั่งจาก: ${escapeHtml(row.bestQuote.company)}</div>`;
+                } else {
+                  statusBanner = `<div style="font-size:12px; color:var(--warning); font-weight:700; margin-bottom: 2px;">⚖️ รอตัดสินใจผู้จัดจำหน่าย (ดูด้านบน)</div>`;
+                }
               }
+              supplierComparisonsHtml = `${statusBanner}<div class="comparison-container">${quotesHtml}</div>`;
             }
-            supplierComparisonsHtml = `${statusBanner}<div class="comparison-container">${quotesHtml}</div>`;
-          }
 
-          const checkIcon = row.isOrdered ? '✅' : '⬜';
-          const checkTitle = row.isOrdered ? 'คลิกเพื่อกู้คืนสู่รายการค้างส่ง' : 'คลิกเพื่อระบุว่ากดสั่งซื้อยานี้เรียบร้อยแล้ว (จะตัดออกจากคลังยาค้างสั่ง)';
+            const checkIcon = row.isOrdered ? '✅' : '⬜';
+            const checkTitle = row.isOrdered ? 'คลิกเพื่อกู้คืนสู่รายการค้างส่ง' : 'คลิกเพื่อระบุว่ากดสั่งซื้อยานี้เรียบร้อยแล้ว';
 
-          return `
-            <tr class="${row.bestQuote ? 'highlight-row' : ''} ${row.isOrdered ? 'ordered-row' : ''}">
-              <td style="text-align: center;">
-                <button type="button" class="order-check-btn" data-toggle-ordered="${escapeHtml(row.code)}" title="${checkTitle}">
-                  ${checkIcon}
-                </button>
-              </td>
-              <td class="num">${row.no}</td>
-              <td class="code-text clickable-cell" data-edit-code="${escapeHtml(row.code)}" title="คลิกเพื่อกรอก/แก้ไขราคายานี้">${escapeHtml(row.code)}</td>
-              <td class="clickable-cell med-title-cell" data-edit-code="${escapeHtml(row.code)}" title="คลิกเพื่อกรอก/แก้ไขราคายานี้">
-                <strong style="color: var(--ink);">${escapeHtml(row.name)}</strong>
-              </td>
-              <td class="num">${formatNumber(row.stock)}</td>
-              <td class="num">${formatNumber(row.max)}</td>
-              <td class="num">${formatNumber(row.min)}</td>
-              <td class="num">${formatNumber(row.orderQty)}</td>
-              <td class="num">
-                <input
-                  type="number"
-                  class="table-actual-qty"
-                  data-code="${escapeHtml(row.code)}"
-                  min="0"
-                  style="width: 75px; text-align: right; padding: 4px 6px; border: 1px solid var(--border-strong); border-radius: var(--radius-sm);"
-                  value="${row.actualOrderQty}"
-                >
-              </td>
-              <td>${escapeHtml(row.unit)}</td>
-              <td>${supplierComparisonsHtml}</td>
-              <td class="num success-text">${row.bestCost !== null ? formatCurrency(row.bestCost) + ' ฿' : '—'}</td>
-              <td class="num" style="font-weight:700;">${row.totalCost !== null ? formatCurrency(row.totalCost) + ' ฿' : '—'}</td>
-              <td style="text-align: center;">
-                <button
-                  type="button"
-                  class="btn btn-secondary btn-sm"
-                  data-edit-code="${escapeHtml(row.code)}"
-                  title="กรอกราคาผู้จัดจำหน่ายรายต่าง ๆ"
-                >
-                  กรอก/แก้ไขราคา
-                </button>
-              </td>
-            </tr>
-          `;
-        }).join('');
+            return `
+              <tr data-code="${escapeHtml(row.code)}" class="${row.bestQuote ? 'highlight-row' : ''} ${row.isOrdered ? 'ordered-row' : ''}">
+                <td style="text-align: center;">
+                  <button type="button" class="order-check-btn" data-toggle-ordered="${escapeHtml(row.code)}" title="${checkTitle}">
+                    ${checkIcon}
+                  </button>
+                </td>
+                <td class="num">${row.no}</td>
+                <td class="code-text clickable-cell" data-edit-code="${escapeHtml(row.code)}" title="คลิกเพื่อกรอก/แก้ไขราคายานี้">${escapeHtml(row.code)}</td>
+                <td class="clickable-cell med-title-cell" data-edit-code="${escapeHtml(row.code)}" title="คลิกเพื่อกรอก/แก้ไขราคายานี้">
+                  <strong style="color: var(--ink);">${escapeHtml(row.name)}</strong>
+                </td>
+                <td class="num">${formatNumber(row.stock)}</td>
+                <td class="num">${formatNumber(row.max)}</td>
+                <td class="num">${formatNumber(row.min)}</td>
+                <td class="num">${formatNumber(row.orderQty)}</td>
+                <td class="num">
+                  <input
+                    type="number"
+                    class="table-actual-qty"
+                    data-code="${escapeHtml(row.code)}"
+                    min="0"
+                    style="width: 75px; text-align: right; padding: 4px 6px; border: 1px solid var(--border-strong); border-radius: var(--radius-sm);"
+                    value="${row.actualOrderQty}"
+                  >
+                </td>
+                <td>${escapeHtml(row.unit)}</td>
+                <td>${supplierComparisonsHtml}</td>
+                <td class="num success-text">${row.bestCost !== null ? formatCurrency(row.bestCost) + ' ฿' : '—'}</td>
+                <td class="num" style="font-weight:700;">${row.totalCost !== null ? formatCurrency(row.totalCost) + ' ฿' : '—'}</td>
+                <td style="text-align: center;">
+                  <button
+                    type="button"
+                    class="btn btn-secondary btn-sm"
+                    data-edit-code="${escapeHtml(row.code)}"
+                    title="กรอกราคาผู้จัดจำหน่ายรายต่าง ๆ"
+                  >
+                    กรอก/แก้ไขราคา
+                  </button>
+                </td>
+              </tr>
+            `;
+          }).join('');
+        }
 
         // Wire up check toggle listeners
         inventoryTableBody.querySelectorAll('[data-toggle-ordered]').forEach(btn => {
@@ -1954,7 +2546,174 @@
             renderAll();
           });
         });
+
+        if (selectedProductCode) {
+          highlightRowInTable(selectedProductCode);
+        }
       }
+
+      // --- Matrix Input Handlers & Rapid Keyboard Navigation ---
+      function setupMatrixKeyboardNavigation() {
+        const matrixInputs = inventoryTableBody.querySelectorAll('.matrix-input');
+
+        matrixInputs.forEach(input => {
+          // Instant change/blur save handler
+          input.addEventListener('change', function() {
+            handleMatrixPriceChange(this);
+          });
+
+          // Smooth navigation with Arrow keys, Enter, and Tab
+          input.addEventListener('keydown', function(e) {
+            const rIdx = parseInt(this.getAttribute('data-row-idx'), 10);
+            const cIdx = parseInt(this.getAttribute('data-col-idx'), 10);
+
+            if (e.key === 'Enter' || e.key === 'ArrowDown') {
+              e.preventDefault();
+              handleMatrixPriceChange(this);
+              // Move down to the same distributor in next row
+              const nextInput = inventoryTableBody.querySelector(`.matrix-input[data-row-idx="${rIdx + 1}"][data-col-idx="${cIdx}"]`);
+              if (nextInput) {
+                nextInput.focus();
+                nextInput.select();
+              }
+            } else if (e.key === 'ArrowUp') {
+              e.preventDefault();
+              handleMatrixPriceChange(this);
+              // Move up to the same distributor in previous row
+              const prevInput = inventoryTableBody.querySelector(`.matrix-input[data-row-idx="${rIdx - 1}"][data-col-idx="${cIdx}"]`);
+              if (prevInput) {
+                prevInput.focus();
+                prevInput.select();
+              }
+            } else if (e.key === 'ArrowRight' && (this.selectionStart === this.value.length || this.value === '')) {
+              // Move to next distributor column
+              const rightInput = inventoryTableBody.querySelector(`.matrix-input[data-row-idx="${rIdx}"][data-col-idx="${cIdx + 1}"]`);
+              if (rightInput) {
+                e.preventDefault();
+                rightInput.focus();
+                rightInput.select();
+              }
+            } else if (e.key === 'ArrowLeft' && this.selectionStart === 0) {
+              // Move to prev distributor column
+              const leftInput = inventoryTableBody.querySelector(`.matrix-input[data-row-idx="${rIdx}"][data-col-idx="${cIdx - 1}"]`);
+              if (leftInput) {
+                e.preventDefault();
+                leftInput.focus();
+                leftInput.select();
+              }
+            }
+          });
+        });
+      }
+
+      function handleMatrixPriceChange(inputEl) {
+        const prodCode = inputEl.getAttribute('data-product-code');
+        const distName = inputEl.getAttribute('data-dist-name');
+        const rawVal = inputEl.value.trim();
+
+        let priceVal = NaN;
+        let divisorVal = 1;
+
+        if (rawVal.includes('/')) {
+          const parts = rawVal.split('/');
+          const p = parseFloat(parts[0]);
+          const d = parseFloat(parts[1]);
+          if (!isNaN(p) && !isNaN(d) && d > 0) {
+            priceVal = p;
+            divisorVal = d;
+          }
+        } else {
+          priceVal = parseFloat(rawVal);
+        }
+
+        let quotes = supplierQuotesMap[prodCode] ? [...supplierQuotesMap[prodCode]] : [];
+        const existingIdx = quotes.findIndex(q => q.company.toLowerCase().trim() === distName.toLowerCase().trim());
+
+        if (!isNaN(priceVal) && priceVal >= 0 && rawVal !== '') {
+          if (existingIdx > -1) {
+            quotes[existingIdx].price = priceVal;
+            quotes[existingIdx].divisor = divisorVal;
+          } else {
+            quotes.push({ company: distName, price: priceVal, divisor: divisorVal });
+          }
+          inputEl.classList.add('has-value');
+        } else {
+          // If cleared out or blank, remove this supplier quote
+          if (existingIdx > -1) {
+            quotes.splice(existingIdx, 1);
+          }
+          inputEl.classList.remove('has-value', 'is-winner');
+        }
+
+        if (quotes.length > 0) {
+          supplierQuotesMap[prodCode] = quotes;
+        } else {
+          delete supplierQuotesMap[prodCode];
+        }
+
+        saveQuotesState();
+
+        // Brief visual flash to confirm auto-save
+        inputEl.classList.add('flash-saved');
+        setTimeout(() => inputEl.classList.remove('flash-saved'), 600);
+
+        // Debounced refresh of recommendation cards and best-price cells without breaking input focus
+        debouncedRecompute();
+      }
+
+      const debouncedRecompute = debounce(() => {
+        const { enrichedItems, supplierGroups, tiedItemsList } = getCalculations();
+        renderSupplierPlans(supplierGroups);
+        renderTiedItems(tiedItemsList);
+
+        // Update winner highlights & totals in visible matrix table without rewriting DOM (preserves active input focus)
+        enrichedItems.forEach(item => {
+          const rowEl = inventoryTableBody.querySelector(`tr[data-code="${item.code}"]`);
+          if (!rowEl) return;
+
+          // Update lowest price and total cost cells
+          const bestCostCell = rowEl.querySelector('td.success-text');
+          if (bestCostCell) {
+            bestCostCell.textContent = item.bestCost !== null ? formatCurrency(item.bestCost) + ' ฿' : '—';
+          }
+          const totalCostCell = rowEl.children[rowEl.children.length - 2];
+          if (totalCostCell) {
+            totalCostCell.textContent = item.totalCost !== null ? formatCurrency(item.totalCost) + ' ฿' : '—';
+          }
+
+          // Update inputs winner state
+          distributorsList.forEach((dist, cIdx) => {
+            const input = rowEl.querySelector(`.matrix-input[data-col-idx="${cIdx}"]`);
+            if (input) {
+              const isWinner = item.bestQuote && (dist.name.toLowerCase().trim() === item.bestQuote.company.toLowerCase().trim());
+              if (isWinner) {
+                input.classList.add('is-winner');
+              } else {
+                input.classList.remove('is-winner');
+              }
+            }
+          });
+        });
+
+        // Update progress badge
+        const totalItemsNeedingPrices = products.filter(p => (p.actualOrderQty > 0 || p.orderQty > 0) && (!supplierQuotesMap[p.code] || supplierQuotesMap[p.code].length === 0)).length;
+        editorProgressBadge.textContent = `ยังขาดราคาอีก ${totalItemsNeedingPrices} รายการ`;
+      }, 150);
+
+      // View mode toggles
+      viewModeMatrixBtn.addEventListener('click', () => {
+        activeViewMode = 'matrix';
+        viewModeMatrixBtn.classList.add('active');
+        viewModeSummaryBtn.classList.remove('active');
+        renderAll();
+      });
+
+      viewModeSummaryBtn.addEventListener('click', () => {
+        activeViewMode = 'summary';
+        viewModeSummaryBtn.classList.add('active');
+        viewModeMatrixBtn.classList.remove('active');
+        renderAll();
+      });
 
       // Wire up quantity synchronization change listeners
       inventoryTableBody.addEventListener('change', function(e) {
@@ -1983,7 +2742,6 @@
         }
       });
 
-      // Handle clicking ordered/cancel toggle buttons inside Recommended Orders cards
       supplierRecommendationsContainer.addEventListener('click', function(e) {
         const btn = e.target.closest('.toggle-order-btn');
         if (btn) {
@@ -2005,28 +2763,14 @@
         if (target) {
           const code = target.getAttribute('data-edit-code');
           loadProductIntoEditor(code);
-          document.getElementById('priceEditorHeading').scrollIntoView({
+          document.getElementById('priceEditorCard').scrollIntoView({
             behavior: 'smooth',
-            block: 'center'
+            block: 'start'
           });
         }
       });
 
-      // Column Sorting listeners
-      document.querySelectorAll('th.sortable').forEach(th => {
-        th.addEventListener('click', function() {
-          const col = this.getAttribute('data-sort');
-          if (sortCol === col) {
-            sortDir = sortDir === 'asc' ? 'desc' : 'asc';
-          } else {
-            sortCol = col;
-            sortDir = (col === 'name' || col === 'code' || col === 'no') ? 'asc' : 'desc';
-          }
-          const { enrichedItems } = getCalculations();
-          renderInventoryTable(enrichedItems);
-        });
-      });
-
+      // Search & Status filters
       tableSearchInput.addEventListener('input', debounce(() => {
         const { enrichedItems } = getCalculations();
         renderInventoryTable(enrichedItems);
@@ -2096,15 +2840,20 @@
           return `
             <span class="distributor-badge" style="margin-bottom: 4px; cursor: pointer;" title="คลิกเพื่อแก้ไขเงื่อนไขผู้จัดจำหน่ายรายนี้" data-edit-dist-idx="${idx}">
               <span class="dist-badge-click-target">🏢 ${escapeHtml(d.name)} ${ruleText}</span>
+              <span class="reorder-btn move-up-btn" data-up-idx="${idx}" title="เลื่อนขึ้น">▲</span>
+              <span class="reorder-btn move-down-btn" data-down-idx="${idx}" title="เลื่อนลง">▼</span>
               <span class="remove-btn" data-remove-idx="${idx}" title="ลบรายชื่อนี้">✕</span>
             </span>
           `;
         }).join('');
 
+        // Populate paste target select options
+        pasteTargetDistributor.innerHTML = distributorsList.map(d => `<option value="${escapeHtml(d.name)}">${escapeHtml(d.name)}</option>`).join('');
+
         // Click to Edit handler
         distributorsBadgeList.querySelectorAll('[data-edit-dist-idx]').forEach(badge => {
           badge.addEventListener('click', function(e) {
-            if (e.target.classList.contains('remove-btn')) return; // ignore delete click
+            if (e.target.classList.contains('remove-btn') || e.target.classList.contains('reorder-btn')) return;
             const idx = parseInt(this.getAttribute('data-edit-dist-idx'), 10);
             const dist = distributorsList[idx];
             if (!dist) return;
@@ -2119,6 +2868,38 @@
           });
         });
 
+        // Reorder list events
+        distributorsBadgeList.querySelectorAll('.move-up-btn').forEach(btn => {
+          btn.addEventListener('click', function(e) {
+            e.stopPropagation();
+            const idx = parseInt(this.getAttribute('data-up-idx'), 10);
+            if (idx > 0) {
+              const temp = distributorsList[idx];
+              distributorsList[idx] = distributorsList[idx - 1];
+              distributorsList[idx - 1] = temp;
+              saveDistributorsState();
+              renderDistributorBadges();
+              renderAll();
+            }
+          });
+        });
+
+        distributorsBadgeList.querySelectorAll('.move-down-btn').forEach(btn => {
+          btn.addEventListener('click', function(e) {
+            e.stopPropagation();
+            const idx = parseInt(this.getAttribute('data-down-idx'), 10);
+            if (idx < distributorsList.length - 1) {
+              const temp = distributorsList[idx];
+              distributorsList[idx] = distributorsList[idx + 1];
+              distributorsList[idx + 1] = temp;
+              saveDistributorsState();
+              renderDistributorBadges();
+              renderAll();
+            }
+          });
+        });
+
+        // Remove event
         distributorsBadgeList.querySelectorAll('[data-remove-idx]').forEach(btn => {
           btn.addEventListener('click', function(e) {
             e.stopPropagation();
@@ -2126,7 +2907,6 @@
             const removedName = distributorsList[idx]?.name;
             distributorsList.splice(idx, 1);
             
-            // If they were editing this one, cancel edit
             if (editingDistributorName && editingDistributorName === removedName) {
               cancelDistributorEdit();
             }
@@ -2134,6 +2914,7 @@
             saveDistributorsState();
             renderDistributorBadges();
             refreshActiveEditorSelects();
+            renderAll();
           });
         });
       }
@@ -2157,11 +2938,9 @@
         const discountVal = parseFloat(document.getElementById('distDiscountPercentInput').value) || 0;
 
         if (editingDistributorName) {
-          // Edit Mode
           const idx = distributorsList.findIndex(d => d.name.toLowerCase() === editingDistributorName.toLowerCase());
           if (idx === -1) return;
 
-          // Prevent exact name duplicates of other companies
           const isTaken = distributorsList.some((d, i) => i !== idx && d.name.toLowerCase() === name.toLowerCase());
           if (isTaken) {
             alert("มีผู้จัดจำหน่ายชื่อนี้ในระบบแล้ว");
@@ -2175,7 +2954,6 @@
             discountPercent: discountVal
           };
 
-          // If the name was modified, migrate quotes & selections smoothly!
           if (oldName.toLowerCase() !== name.toLowerCase()) {
             for (const prodCode in supplierQuotesMap) {
               supplierQuotesMap[prodCode].forEach(q => {
@@ -2184,9 +2962,7 @@
                 }
               });
             }
-            try {
-              localStorage.setItem('pharmacy_supplier_quotes_v2', JSON.stringify(supplierQuotesMap));
-            } catch (e) {}
+            saveQuotesState();
 
             for (const prodCode in selectedTiedSuppliersMap) {
               if (selectedTiedSuppliersMap[prodCode].toLowerCase().trim() === oldName.toLowerCase().trim()) {
@@ -2203,7 +2979,6 @@
           renderAll();
 
         } else {
-          // Add Mode
           if (!distributorsList.some(d => d.name.toLowerCase().trim() === name.toLowerCase().trim())) {
             distributorsList.push({
               name: name,
@@ -2238,6 +3013,118 @@
           });
         }
       }
+
+      // --- Batch Paste Modal Handlers ---
+      openPasteModalBtn.addEventListener('click', () => {
+        pasteTextArea.value = '';
+        pasteModal.style.display = 'flex';
+        pasteTextArea.focus();
+      });
+
+      closePasteModalBtn.addEventListener('click', () => pasteModal.style.display = 'none');
+      cancelPasteModalBtn.addEventListener('click', () => pasteModal.style.display = 'none');
+
+      applyPastedPricesBtn.addEventListener('click', () => {
+        const text = pasteTextArea.value.trim();
+        if (!text) {
+          alert("กรุณาวางข้อความก่อนกดยืนยัน");
+          return;
+        }
+
+        const lines = text.split(/\r?\n/);
+        let importedCount = 0;
+        const defaultDist = pasteTargetDistributor.value;
+
+        lines.forEach(line => {
+          const parts = line.split(/\t|,|;/).map(s => s.trim()).filter(Boolean);
+          if (parts.length < 2) return;
+
+          let code = '';
+          let company = defaultDist;
+          let price = NaN;
+          let divisor = 1;
+
+          if (parts.length === 2) {
+            code = parts[0];
+            const rawPrice = parts[1].replace(/,/g, '');
+            if (rawPrice.includes('/')) {
+              const fParts = rawPrice.split('/');
+              const p = parseFloat(fParts[0]);
+              const d = parseFloat(fParts[1]);
+              if (!isNaN(p) && !isNaN(d) && d > 0) {
+                price = p;
+                divisor = d;
+              }
+            } else {
+              price = parseFloat(rawPrice);
+            }
+          } else if (parts.length >= 3) {
+            code = parts[0];
+            const rawPriceStr = parts[2].replace(/,/g, '');
+            const maybePrice = parseFloat(rawPriceStr);
+            
+            if (!isNaN(maybePrice)) {
+              company = parts[1];
+              if (rawPriceStr.includes('/')) {
+                const fParts = rawPriceStr.split('/');
+                const p = parseFloat(fParts[0]);
+                const d = parseFloat(fParts[1]);
+                if (!isNaN(p) && !isNaN(d) && d > 0) {
+                  price = p;
+                  divisor = d;
+                }
+              } else {
+                price = maybePrice;
+              }
+            } else {
+              // try inverted
+              const invPriceStr = parts[1].replace(/,/g, '');
+              const invPrice = parseFloat(invPriceStr);
+              if (!isNaN(invPrice)) {
+                company = parts[2];
+                if (invPriceStr.includes('/')) {
+                  const fParts = invPriceStr.split('/');
+                  const p = parseFloat(fParts[0]);
+                  const d = parseFloat(fParts[1]);
+                  if (!isNaN(p) && !isNaN(d) && d > 0) {
+                    price = p;
+                    divisor = d;
+                  }
+                } else {
+                  price = invPrice;
+                }
+              }
+            }
+          }
+
+          if (code && !isNaN(price) && price >= 0) {
+            // Find matched product in inventory
+            const targetProd = products.find(p => p.code.toLowerCase() === code.toLowerCase());
+            if (targetProd) {
+              const pCode = targetProd.code;
+              let quotes = supplierQuotesMap[pCode] ? [...supplierQuotesMap[pCode]] : [];
+              const exIdx = quotes.findIndex(q => q.company.toLowerCase().trim() === company.toLowerCase().trim());
+              if (exIdx > -1) {
+                quotes[exIdx].price = price;
+                quotes[exIdx].divisor = divisor;
+              } else {
+                quotes.push({ company, price, divisor });
+              }
+              supplierQuotesMap[pCode] = quotes;
+              importedCount++;
+            }
+          }
+        });
+
+        if (importedCount > 0) {
+          saveQuotesState();
+          pasteModal.style.display = 'none';
+          alert(`✅ นำเข้าราคาสำเร็จทั้งหมด ${importedCount} รายการ!`);
+          renderAll();
+        } else {
+          alert("ไม่พบรหัสสินค้าที่ตรงกับในคลัง กรุณาตรวจสอบรหัสสินค้าและรูปแบบข้อความ");
+        }
+      });
 
       // --- File Upload & Parsing ---
       function handleFileUpload(file) {
@@ -2324,7 +3211,7 @@
                 lastBuy: lastBuy,
                 unit: unit,
                 orderQty: oQty,
-                actualOrderQty: oQty // Default actualOrderQty on load too
+                actualOrderQty: oQty
               });
             }
 
@@ -2340,7 +3227,6 @@
             uploadZoneTitle.textContent = `✅ อัปโหลดไฟล์เรียบร้อยแล้ว: ${file.name}`;
             saveProductsState();
             
-            populateMedicineDatalist();
             cancelEditBtn.click(); 
             restoreOrdersBtn.style.display = 'none';
             renderAll();
@@ -2360,13 +3246,12 @@
         reader.readAsBinaryString(file);
       }
 
-      function populateMedicineDatalist() {}
-
       function renderAll() {
         const { enrichedItems, supplierGroups, tiedItemsList } = getCalculations();
         renderSupplierPlans(supplierGroups);
         renderTiedItems(tiedItemsList);
         renderInventoryTable(enrichedItems);
+        renderDistributorBadges();
       }
 
       // Initial render triggers
