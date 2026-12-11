@@ -113,18 +113,22 @@
       gap: var(--space-5);
     }
 
-    /* Top Grid Layout */
-    .top-grid {
+    /* Dashboard Layout custom grid */
+    .dashboard-grid {
       display: grid;
       grid-template-columns: 1fr;
       gap: var(--space-5);
     }
 
     @media (min-width: 1080px) {
-      .top-grid {
-        grid-template-columns: 5fr 7fr;
+      .dashboard-grid {
+        grid-template-columns: repeat(12, 1fr);
         align-items: start;
       }
+    }
+
+    .dashboard-item {
+      transition: order 0.25s ease, grid-column 0.25s ease;
     }
 
     .card {
@@ -882,24 +886,27 @@
 
   <main class="container">
     
-    <!-- Top Two-Column Setup Area -->
-    <div class="top-grid">
-      <div style="display: flex; flex-direction: column; gap: var(--space-5);">
-        
-        <!-- 1. System Setup Card (Upload & Distributors) -->
-        <section class="card" aria-labelledby="setupHeading">
+    <!-- Customizable Unified Grid Layout -->
+    <div class="dashboard-grid" id="dashboardGrid">
+      
+      <!-- ITEM 1: System Setup -->
+      <div class="dashboard-item" id="item-setup" style="order: 1; grid-column: span 6;">
+        <section class="card" aria-labelledby="setupHeading" style="height: 100%;">
           <div class="card-header">
             <h2 class="card-title" id="setupHeading">ตั้งค่าระบบและรายงาน</h2>
             <p class="card-subtitle">จัดการไฟล์รายงานสินค้าและรายชื่อผู้จัดจำหน่ายมาตรฐานในระบบ</p>
           </div>
 
           <!-- Tabs Navigation -->
-          <div style="display: flex; border-bottom: 1px solid var(--border); margin-bottom: var(--space-3); gap: var(--space-1);">
+          <div style="display: flex; border-bottom: 1px solid var(--border); margin-bottom: var(--space-3); gap: var(--space-1); flex-wrap: wrap;">
             <button type="button" class="tab-btn active" id="tabUploadBtn">
               📥 นำเข้ารายงานสินค้า
             </button>
             <button type="button" class="tab-btn" id="tabDistributorsBtn">
               🏢 จัดการรายชื่อผู้จัดจำหน่ายมาตรฐาน
+            </button>
+            <button type="button" class="tab-btn" id="tabLayoutBtn">
+              ⚙️ ตั้งค่า Layout หน้าจอ
             </button>
           </div>
 
@@ -938,10 +945,25 @@
               </div>
             </div>
           </div>
-        </section>
 
-        <!-- 2. Distributor Price Editor Panel -->
-        <section class="card" aria-labelledby="priceEditorHeading" id="priceEditorCard">
+          <!-- Tab Content 3: Layout Configuration -->
+          <div id="tabContentLayout" style="display: none;">
+            <div style="display: flex; flex-direction: column; gap: var(--space-3);">
+              <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
+                <span class="field-label" style="margin: 0; font-size: 13px;">ปรับตำแหน่งและขนาดของแต่ละแผงทำงานบนหน้าจอตามต้องการ:</span>
+                <button type="button" class="btn btn-secondary btn-sm" id="resetLayoutBtn" style="font-size:11px; padding:2px 8px;">🔄 รีเซ็ตเลย์เอาต์เริ่มต้น</button>
+              </div>
+              <div id="layoutControlsContainer" style="background: var(--surface-subtle); padding: var(--space-3); border: 1px solid var(--border); border-radius: var(--radius-sm); max-height: 250px; overflow-y: auto;">
+                <!-- Dynamic layout reorder items -->
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- ITEM 2: Price Editor Panel -->
+      <div class="dashboard-item" id="item-supplier" style="order: 2; grid-column: span 6;">
+        <section class="card" aria-labelledby="priceEditorHeading" id="priceEditorCard" style="height: 100%;">
           <div class="card-header">
             <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
               <h2 class="card-title" id="priceEditorHeading">บันทึกราคาผู้จำหน่ายตามสินค้า (Product Supplier Manager)</h2>
@@ -1025,10 +1047,9 @@
         </section>
       </div>
 
-      <div style="display: flex; flex-direction: column; gap: var(--space-5);">
-        
-        <!-- 3. Recommended Purchases grouped by cheapest vendor -->
-        <section class="card" aria-labelledby="recommendationHeading">
+      <!-- ITEM 3: Recommended Purchases -->
+      <div class="dashboard-item" id="item-recommended" style="order: 3; grid-column: span 6;">
+        <section class="card" aria-labelledby="recommendationHeading" style="height: 100%;">
           <div class="card-header">
             <h2 class="card-title" id="recommendationHeading">สรุปรายการสั่งซื้อที่ประหยัดต้นทุนสูงสุด (Recommended Orders)</h2>
             <p class="card-subtitle">ระบบจัดชุดผู้จำหน่ายที่ให้ราคาต่ำที่สุดของแต่ละรายการยาโดยอัตโนมัติ เพื่อประหยัดต้นทุนสูงสุด</p>
@@ -1038,9 +1059,11 @@
             <!-- Dynamically populated recommended purchases grouped by cheapest vendor -->
           </div>
         </section>
+      </div>
 
-        <!-- 4. Tied Prices Card -->
-        <section class="card" aria-labelledby="tiedHeading">
+      <!-- ITEM 4: Tied Prices Card -->
+      <div class="dashboard-item" id="item-tied" style="order: 4; grid-column: span 6;">
+        <section class="card" aria-labelledby="tiedHeading" style="height: 100%;">
           <div class="card-title" id="tiedHeading" style="color: var(--warning); padding-bottom: var(--space-2); border-bottom: 1px solid var(--border);">⚖️ รายการสินค้าที่รอตัดสินใจเลือกผู้จัดจำหน่าย</div>
           <p class="card-subtitle" style="margin-top: 6px;">แสดงสินค้าที่มีเงื่อนไขอย่างใดอย่างหนึ่ง: (1) มีผู้จำหน่ายเสนอราคาถูกที่สุดเท่ากันตั้งแต่ 2 รายขึ้นไป หรือ (2) ราคาหลังรวมส่วนลดต่ำกว่าราคาดั้งเดิม (Base Price)</p>
           <div id="tiedLowestPricesContainer" style="margin-top: var(--space-3);">
@@ -1048,89 +1071,92 @@
           </div>
         </section>
       </div>
+
+      <!-- ITEM 5: Main Inventory Table -->
+      <div class="dashboard-item" id="item-table" style="order: 5; grid-column: span 12;">
+        <section class="card scrollable-table-card" aria-labelledby="mainTableHeading" style="height: 100%;">
+          <div class="card-header" style="margin-bottom: var(--space-3);">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: var(--space-2);">
+              <div>
+                <h2 class="card-title" id="mainTableHeading">ตารางรายการสินค้าและข้อมูลราคาเปรียบเทียบทั้งหมด</h2>
+                <p class="card-subtitle">สามารถเลือกสลับมุมมองระหว่าง "ตารางสรุปเปรียบเทียบ" หรือ "โหมดตารางกรอกราคาด่วน" เพื่อพิมพ์ราคาลงในช่องได้แบบ Excel</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- View Switcher & Quick Navigation Bar -->
+          <div class="view-mode-bar">
+            <div style="display: flex; align-items: center; gap: var(--space-2); flex-wrap: wrap;">
+              <span style="font-size: 13.5px; font-weight: 700; color: var(--ink);">โหมดแสดงผลตาราง:</span>
+              <div class="btn-group">
+                <button type="button" class="btn-tab active" id="viewModeMatrixBtn" title="พิมพ์ราคาทุกผู้จัดจำหน่ายลงในตารางได้โดยตรง เหมือนทำงานบน Excel">
+                  ⚡ โหมดกรอกราคาด่วน (ตาราง Spreadsheet)
+                </button>
+                <button type="button" class="btn-tab" id="viewModeSummaryBtn" title="มุมมองสรุปราคาเปรียบเทียบแบบเดิม">
+                  📋 มุมมองสรุปเปรียบเทียบ
+                </button>
+              </div>
+            </div>
+
+            <div style="display: flex; align-items: center; gap: var(--space-2); flex-wrap: wrap;">
+              <span class="quick-tip-badge" id="quickTipBadge">
+                💡 กรอกสูตรหารในช่องได้ทันที เช่น พิมพ์ <strong>1000/50</strong> แล้วกด Enter ระบบจะคำนวณราคาเฉลี่ยต่อแผง 20 บาทให้ทันที!
+              </span>
+              <button type="button" class="btn btn-secondary btn-sm" id="jumpNextUnquotedBtn" style="color: var(--brand); border-color: var(--brand);" title="กระโดดไปยังรายการแรกที่ยังไม่ได้กรอกราคา">
+                🎯 ไปยังรายการที่ยังไม่มีราคา
+              </button>
+            </div>
+          </div>
+
+          <div class="toolbar">
+            <div class="toolbar-filters">
+              <div class="search-box">
+                <input
+                  type="search"
+                  id="tableSearchInput"
+                  placeholder="ค้นหาชื่อสินค้า, รหัส หรือคู่ค้า..."
+                  aria-label="ค้นหาสินค้าหรือรหัส"
+                >
+              </div>
+
+              <select id="statusFilter" class="filter-select" aria-label="กรองสถานะ">
+                <option value="need_order">เฉพาะที่ต้องสั่ง (ยอดสั่งจริง &gt; 0) และยังไม่ได้กดสั่ง</option>
+                <option value="no_quotes">⚠️ เฉพาะรายการที่ยังไม่มีการระบุราคาผู้จำหน่าย</option>
+                <option value="has_quotes">เฉพาะรายการที่มีข้อมูลผู้จัดจำหน่ายแล้ว</option>
+                <option value="ordered">เฉพาะรายการที่กดสั่งซื้อแล้ว (จัดทำรายการเสร็จ)</option>
+                <option value="all">แสดงสินค้าทุกรายการในรายงาน</option>
+              </select>
+            </div>
+
+            <div style="display: flex; gap: var(--space-2); flex-wrap: wrap; align-items: center;">
+              <button type="button" class="btn btn-secondary btn-sm" id="restoreOrdersBtn" style="display: none; border-color: var(--brand); color: var(--brand);" title="คืนค่าจำนวนสั่งตามสูตรเดิม (Max - Min)">
+                ↩️ คืนค่าจำนวนสั่งตามสูตร
+              </button>
+              <button type="button" class="btn btn-secondary btn-sm" id="clearOrdersBtn" style="border-color: var(--danger); color: var(--danger);" title="ล้างจำนวนที่ต้องสั่งซื้อทั้งหมดให้เป็น 0 เมื่อทำรายการเสร็จสิ้นแล้ว">
+                🗑️ ล้างรายการสั่งซื้อ (เสร็จสิ้น)
+              </button>
+              <label class="btn btn-primary btn-sm" style="margin: 0; cursor: pointer;" title="คลิกเพื่อเลือกอัปโหลดไฟล์รายงานชุดใหม่เพื่ออัปเดตทันที">
+                📥 อัปโหลดรายงานใหม่
+                <input type="file" id="tableFileInput" accept=".csv, .xlsx, application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" style="display: none;">
+              </label>
+            </div>
+          </div>
+
+          <!-- Independently Scrollable Container -->
+          <div class="scrollable-table-wrapper" id="tableWrapper">
+            <table id="mainInventoryTable">
+              <thead id="inventoryTableHead">
+                <!-- Headers render dynamically depending on selected view mode -->
+              </thead>
+              <tbody id="inventoryTableBody">
+                <!-- Table rows populate dynamically here -->
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+
     </div>
-
-    <!-- 5. Scrollable Bottom Table Section (Independent scroll container) -->
-    <section class="card scrollable-table-card" aria-labelledby="mainTableHeading">
-      <div class="card-header" style="margin-bottom: var(--space-3);">
-        <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: var(--space-2);">
-          <div>
-            <h2 class="card-title" id="mainTableHeading">ตารางรายการสินค้าและข้อมูลราคาเปรียบเทียบทั้งหมด</h2>
-            <p class="card-subtitle">สามารถเลือกสลับมุมมองระหว่าง "ตารางสรุปเปรียบเทียบ" หรือ "โหมดตารางกรอกราคาด่วน" เพื่อพิมพ์ราคาลงในช่องได้แบบ Excel</p>
-          </div>
-        </div>
-      </div>
-
-      <!-- View Switcher & Quick Navigation Bar -->
-      <div class="view-mode-bar">
-        <div style="display: flex; align-items: center; gap: var(--space-2); flex-wrap: wrap;">
-          <span style="font-size: 13.5px; font-weight: 700; color: var(--ink);">โหมดแสดงผลตาราง:</span>
-          <div class="btn-group">
-            <button type="button" class="btn-tab active" id="viewModeMatrixBtn" title="พิมพ์ราคาทุกผู้จัดจำหน่ายลงในตารางได้โดยตรง เหมือนทำงานบน Excel">
-              ⚡ โหมดกรอกราคาด่วน (ตาราง Spreadsheet)
-            </button>
-            <button type="button" class="btn-tab" id="viewModeSummaryBtn" title="มุมมองสรุปราคาเปรียบเทียบแบบเดิม">
-              📋 มุมมองสรุปเปรียบเทียบ
-            </button>
-          </div>
-        </div>
-
-        <div style="display: flex; align-items: center; gap: var(--space-2); flex-wrap: wrap;">
-          <span class="quick-tip-badge" id="quickTipBadge">
-            💡 กรอกสูตรหารในช่องได้ทันที เช่น พิมพ์ <strong>1000/50</strong> แล้วกด Enter ระบบจะคำนวณราคาเฉลี่ยต่อแผง 20 บาทให้ทันที!
-          </span>
-          <button type="button" class="btn btn-secondary btn-sm" id="jumpNextUnquotedBtn" style="color: var(--brand); border-color: var(--brand);" title="กระโดดไปยังรายการแรกที่ยังไม่ได้กรอกราคา">
-            🎯 ไปยังรายการที่ยังไม่มีราคา
-          </button>
-        </div>
-      </div>
-
-      <div class="toolbar">
-        <div class="toolbar-filters">
-          <div class="search-box">
-            <input
-              type="search"
-              id="tableSearchInput"
-              placeholder="ค้นหาชื่อสินค้า, รหัส หรือคู่ค้า..."
-              aria-label="ค้นหาสินค้าหรือรหัส"
-            >
-          </div>
-
-          <select id="statusFilter" class="filter-select" aria-label="กรองสถานะ">
-            <option value="need_order">เฉพาะที่ต้องสั่ง (ยอดสั่งจริง &gt; 0) และยังไม่ได้กดสั่ง</option>
-            <option value="no_quotes">⚠️ เฉพาะรายการที่ยังไม่มีการระบุราคาผู้จำหน่าย</option>
-            <option value="has_quotes">เฉพาะรายการที่มีข้อมูลผู้จัดจำหน่ายแล้ว</option>
-            <option value="ordered">เฉพาะรายการที่กดสั่งซื้อแล้ว (จัดทำรายการเสร็จ)</option>
-            <option value="all">แสดงสินค้าทุกรายการในรายงาน</option>
-          </select>
-        </div>
-
-        <div style="display: flex; gap: var(--space-2); flex-wrap: wrap; align-items: center;">
-          <button type="button" class="btn btn-secondary btn-sm" id="restoreOrdersBtn" style="display: none; border-color: var(--brand); color: var(--brand);" title="คืนค่าจำนวนสั่งตามสูตรเดิม (Max - Min)">
-            ↩️ คืนค่าจำนวนสั่งตามสูตร
-          </button>
-          <button type="button" class="btn btn-secondary btn-sm" id="clearOrdersBtn" style="border-color: var(--danger); color: var(--danger);" title="ล้างจำนวนที่ต้องสั่งซื้อทั้งหมดให้เป็น 0 เมื่อทำรายการเสร็จสิ้นแล้ว">
-            🗑️ ล้างรายการสั่งซื้อ (เสร็จสิ้น)
-          </button>
-          <label class="btn btn-primary btn-sm" style="margin: 0; cursor: pointer;" title="คลิกเพื่อเลือกอัปโหลดไฟล์รายงานชุดใหม่เพื่ออัปเดตทันที">
-            📥 อัปโหลดรายงานใหม่
-            <input type="file" id="tableFileInput" accept=".csv, .xlsx, application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" style="display: none;">
-          </label>
-        </div>
-      </div>
-
-      <!-- Independently Scrollable Container -->
-      <div class="scrollable-table-wrapper" id="tableWrapper">
-        <table id="mainInventoryTable">
-          <thead id="inventoryTableHead">
-            <!-- Headers render dynamically depending on selected view mode -->
-          </thead>
-          <tbody id="inventoryTableBody">
-            <!-- Table rows populate dynamically here -->
-          </tbody>
-        </table>
-      </div>
-    </section>
   </main>
 
   <!-- Modal: Paste prices from Excel -->
@@ -1340,6 +1366,95 @@
         }
       }
 
+      // Layout management configuration
+      let layoutConfig = [
+        { id: 'setup', name: '📥 ตั้งค่าระบบและรายงาน', order: 1, span: 6 },
+        { id: 'supplier', name: '🏢 บันทึกราคาผู้จำหน่ายตามสินค้า (Product Supplier Manager)', order: 2, span: 6 },
+        { id: 'recommended', name: '📈 สรุปรายการสั่งซื้อที่ประหยัดต้นทุนสูงสุด (Recommended Orders)', order: 3, span: 6 },
+        { id: 'tied', name: '⚖️ รายการสินค้าที่รอตัดสินใจเลือกผู้จัดจำหน่าย', order: 4, span: 6 },
+        { id: 'table', name: '📋 ตารางรายการสินค้าและราคาเปรียบเทียบทั้งหมด', order: 5, span: 12 }
+      ];
+
+      try {
+        const storedLayout = localStorage.getItem('pharmacy_layout_config_v3');
+        if (storedLayout) {
+          layoutConfig = JSON.parse(storedLayout);
+        }
+      } catch (e) {
+        console.warn("Could not load layout config from localStorage", e);
+      }
+
+      function applyLayoutConfig() {
+        layoutConfig.sort((a, b) => a.order - b.order);
+        
+        layoutConfig.forEach((item, index) => {
+          item.order = index + 1;
+          const el = document.getElementById(`item-${item.id}`);
+          if (el) {
+            el.style.order = item.order;
+            el.style.gridColumn = `span ${item.span}`;
+          }
+        });
+
+        try {
+          localStorage.setItem('pharmacy_layout_config_v3', JSON.stringify(layoutConfig));
+        } catch (e) {}
+      }
+
+      window.moveLayoutItem = function(id, direction) {
+        layoutConfig.sort((a, b) => a.order - b.order);
+        const idx = layoutConfig.findIndex(item => item.id === id);
+        if (idx === -1) return;
+        
+        const nextIdx = idx + direction;
+        if (nextIdx >= 0 && nextIdx < layoutConfig.length) {
+          const temp = layoutConfig[idx].order;
+          layoutConfig[idx].order = layoutConfig[nextIdx].order;
+          layoutConfig[nextIdx].order = temp;
+          
+          applyLayoutConfig();
+          renderLayoutCustomizer();
+        }
+      };
+      
+      window.setLayoutSpan = function(id, span) {
+        const item = layoutConfig.find(it => it.id === id);
+        if (item) {
+          item.span = span;
+          applyLayoutConfig();
+          renderLayoutCustomizer();
+        }
+      };
+
+      function renderLayoutCustomizer() {
+        const container = document.getElementById('layoutControlsContainer');
+        if (!container) return;
+        
+        const sortedItems = [...layoutConfig].sort((a, b) => a.order - b.order);
+        
+        container.innerHTML = sortedItems.map((item, idx) => {
+          return `
+            <div style="display: flex; align-items: center; justify-content: space-between; padding: 10px; background: #ffffff; border: 1px solid var(--border); border-radius: 8px; margin-bottom: 8px; gap: 10px; flex-wrap: wrap;">
+              <div style="font-weight: 600; font-size: 13.5px; color: var(--ink); flex: 1;">
+                ${item.name}
+              </div>
+              <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+                <!-- Reorder buttons -->
+                <div class="btn-group" style="margin-right: 8px;">
+                  <button type="button" class="btn-tab" style="padding: 4px 8px; font-size: 11px;" onclick="window.moveLayoutItem('${item.id}', -1)" ${idx === 0 ? 'disabled style="opacity:0.4;"' : ''}>▲ ขึ้น</button>
+                  <button type="button" class="btn-tab" style="padding: 4px 8px; font-size: 11px;" onclick="window.moveLayoutItem('${item.id}', 1)" ${idx === sortedItems.length - 1 ? 'disabled style="opacity:0.4;"' : ''}>▼ ลง</button>
+                </div>
+                <!-- Span select -->
+                <div class="btn-group">
+                  <button type="button" class="btn-tab ${item.span === 6 ? 'active' : ''}" style="padding: 4px 10px; font-size: 11px;" onclick="window.setLayoutSpan('${item.id}', 6)">ครึ่งจอ</button>
+                  <button type="button" class="btn-tab ${item.span === 12 ? 'active' : ''}" style="padding: 4px 10px; font-size: 11px;" onclick="window.setLayoutSpan('${item.id}', 12)">เต็มจอ</button>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
       // UI state variables
       let selectedProductCode = null;
       let sortCol = 'actualOrderQty';
@@ -1394,8 +1509,11 @@
       // Tab elements
       const tabUploadBtn = document.getElementById('tabUploadBtn');
       const tabDistributorsBtn = document.getElementById('tabDistributorsBtn');
+      const tabLayoutBtn = document.getElementById('tabLayoutBtn');
       const tabContentUpload = document.getElementById('tabContentUpload');
       const tabContentDistributors = document.getElementById('tabContentDistributors');
+      const tabContentLayout = document.getElementById('tabContentLayout');
+      const resetLayoutBtn = document.getElementById('resetLayoutBtn');
       const newDistributorInput = document.getElementById('newDistributorInput');
       const addNewDistributorBtn = document.getElementById('addNewDistributorBtn');
       const cancelDistEditBtn = document.getElementById('cancelDistEditBtn');
@@ -1413,6 +1531,7 @@
         });
       }
 
+      // Escape helper
       function escapeHtml(str) {
         return String(str || '')
           .replace(/&/g, '&amp;')
@@ -2553,16 +2672,15 @@
       }
 
       // --- Matrix Input Handlers & Rapid Keyboard Navigation ---
+      // -- keeps everything dynamic and optimized --
       function setupMatrixKeyboardNavigation() {
         const matrixInputs = inventoryTableBody.querySelectorAll('.matrix-input');
 
         matrixInputs.forEach(input => {
-          // Instant change/blur save handler
           input.addEventListener('change', function() {
             handleMatrixPriceChange(this);
           });
 
-          // Smooth navigation with Arrow keys, Enter, and Tab
           input.addEventListener('keydown', function(e) {
             const rIdx = parseInt(this.getAttribute('data-row-idx'), 10);
             const cIdx = parseInt(this.getAttribute('data-col-idx'), 10);
@@ -2570,7 +2688,6 @@
             if (e.key === 'Enter' || e.key === 'ArrowDown') {
               e.preventDefault();
               handleMatrixPriceChange(this);
-              // Move down to the same distributor in next row
               const nextInput = inventoryTableBody.querySelector(`.matrix-input[data-row-idx="${rIdx + 1}"][data-col-idx="${cIdx}"]`);
               if (nextInput) {
                 nextInput.focus();
@@ -2579,14 +2696,12 @@
             } else if (e.key === 'ArrowUp') {
               e.preventDefault();
               handleMatrixPriceChange(this);
-              // Move up to the same distributor in previous row
               const prevInput = inventoryTableBody.querySelector(`.matrix-input[data-row-idx="${rIdx - 1}"][data-col-idx="${cIdx}"]`);
               if (prevInput) {
                 prevInput.focus();
                 prevInput.select();
               }
             } else if (e.key === 'ArrowRight' && (this.selectionStart === this.value.length || this.value === '')) {
-              // Move to next distributor column
               const rightInput = inventoryTableBody.querySelector(`.matrix-input[data-row-idx="${rIdx}"][data-col-idx="${cIdx + 1}"]`);
               if (rightInput) {
                 e.preventDefault();
@@ -2594,7 +2709,6 @@
                 rightInput.select();
               }
             } else if (e.key === 'ArrowLeft' && this.selectionStart === 0) {
-              // Move to prev distributor column
               const leftInput = inventoryTableBody.querySelector(`.matrix-input[data-row-idx="${rIdx}"][data-col-idx="${cIdx - 1}"]`);
               if (leftInput) {
                 e.preventDefault();
@@ -2638,7 +2752,6 @@
           }
           inputEl.classList.add('has-value');
         } else {
-          // If cleared out or blank, remove this supplier quote
           if (existingIdx > -1) {
             quotes.splice(existingIdx, 1);
           }
@@ -2653,11 +2766,9 @@
 
         saveQuotesState();
 
-        // Brief visual flash to confirm auto-save
         inputEl.classList.add('flash-saved');
         setTimeout(() => inputEl.classList.remove('flash-saved'), 600);
 
-        // Debounced refresh of recommendation cards and best-price cells without breaking input focus
         debouncedRecompute();
       }
 
@@ -2666,12 +2777,10 @@
         renderSupplierPlans(supplierGroups);
         renderTiedItems(tiedItemsList);
 
-        // Update winner highlights & totals in visible matrix table without rewriting DOM (preserves active input focus)
         enrichedItems.forEach(item => {
           const rowEl = inventoryTableBody.querySelector(`tr[data-code="${item.code}"]`);
           if (!rowEl) return;
 
-          // Update lowest price and total cost cells
           const bestCostCell = rowEl.querySelector('td.success-text');
           if (bestCostCell) {
             bestCostCell.textContent = item.bestCost !== null ? formatCurrency(item.bestCost) + ' ฿' : '—';
@@ -2681,7 +2790,6 @@
             totalCostCell.textContent = item.totalCost !== null ? formatCurrency(item.totalCost) + ' ฿' : '—';
           }
 
-          // Update inputs winner state
           distributorsList.forEach((dist, cIdx) => {
             const input = rowEl.querySelector(`.matrix-input[data-col-idx="${cIdx}"]`);
             if (input) {
@@ -2695,7 +2803,6 @@
           });
         });
 
-        // Update progress badge
         const totalItemsNeedingPrices = products.filter(p => (p.actualOrderQty > 0 || p.orderQty > 0) && (!supplierQuotesMap[p.code] || supplierQuotesMap[p.code].length === 0)).length;
         editorProgressBadge.textContent = `ยังขาดราคาอีก ${totalItemsNeedingPrices} รายการ`;
       }, 150);
@@ -2813,16 +2920,44 @@
       tabUploadBtn.addEventListener('click', () => {
         tabUploadBtn.classList.add('active');
         tabDistributorsBtn.classList.remove('active');
+        tabLayoutBtn.classList.remove('active');
         tabContentUpload.style.display = 'block';
         tabContentDistributors.style.display = 'none';
+        tabContentLayout.style.display = 'none';
       });
 
       tabDistributorsBtn.addEventListener('click', () => {
         tabDistributorsBtn.classList.add('active');
         tabUploadBtn.classList.remove('active');
+        tabLayoutBtn.classList.remove('active');
         tabContentUpload.style.display = 'none';
         tabContentDistributors.style.display = 'block';
+        tabContentLayout.style.display = 'none';
         renderDistributorBadges();
+      });
+
+      tabLayoutBtn.addEventListener('click', () => {
+        tabLayoutBtn.classList.add('active');
+        tabUploadBtn.classList.remove('active');
+        tabDistributorsBtn.classList.remove('active');
+        tabContentUpload.style.display = 'none';
+        tabContentDistributors.style.display = 'none';
+        tabContentLayout.style.display = 'block';
+        renderLayoutCustomizer();
+      });
+
+      resetLayoutBtn.addEventListener('click', () => {
+        if (confirm("คุณแน่ใจหรือไม่ว่าต้องการคืนค่าการจัดหน้าจอเป็นแบบเริ่มต้น?")) {
+          layoutConfig = [
+            { id: 'setup', name: '📥 ตั้งค่าระบบและรายงาน', order: 1, span: 6 },
+            { id: 'supplier', name: '🏢 บันทึกราคาผู้จำหน่ายตามสินค้า (Product Supplier Manager)', order: 2, span: 6 },
+            { id: 'recommended', name: '📈 สรุปรายการสั่งซื้อที่ประหยัดต้นทุนสูงสุด (Recommended Orders)', order: 3, span: 6 },
+            { id: 'tied', name: '⚖️ รายการสินค้าที่รอตัดสินใจเลือกผู้จัดจำหน่าย', order: 4, span: 6 },
+            { id: 'table', name: '📋 ตารางรายการสินค้าและราคาเปรียบเทียบทั้งหมด', order: 5, span: 12 }
+          ];
+          applyLayoutConfig();
+          renderLayoutCustomizer();
+        }
       });
 
       let editingDistributorName = null;
@@ -3256,6 +3391,7 @@
 
       // Initial render triggers
       activeReportText.textContent = `ไฟล์รายงานปัจจุบัน: ${activeReportName}`;
+      applyLayoutConfig();
       renderAll();
     })();
   </script>
